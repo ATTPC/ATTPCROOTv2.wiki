@@ -1,7 +1,6 @@
 [[Home]]
 
-[[User Manual]]
-- How to
+- User Manual
    - [Use GitHub](How-to-use-GitHub)
    - [Add new classes](How-to-add-new-classes)
    - [[Install packages|How-to-install-packages]]
@@ -17,9 +16,9 @@
        - [[Stand alone programs]]
         
 
-[[Documentation]]
-- [ATDecoder]
-- [ATPulseAnalyzer]
-- [ATMinimization]
-- [ATRansac]
-- [ATAnalysis]
+- Documentation
+   - [ATDecoder]
+   - [ATPulseAnalyzer]
+   - [ATMinimization]
+   - [ATRansac]
+   - [ATAnalysis]

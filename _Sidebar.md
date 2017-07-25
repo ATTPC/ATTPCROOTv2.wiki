@@ -16,9 +16,11 @@
        - [[Stand alone programs]]
         
 
-- Documentation
+- Documentation on reconstruction codes
    - [[ATDecoder]]
    - [[ATPulseAnalyzer]]
    - [[ATMinimization]]
    - [[ATRansac]]
    - [[ATAnalysis]]
+   - [[HoughTransformation]]
+   - [[HierarchicalClustering]]

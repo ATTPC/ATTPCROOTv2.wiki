@@ -16,7 +16,7 @@
        - [[Stand alone programs]]
         
 
-- Documentation on reconstruction codes
+- Documentation
    - [[ATDecoder]]
    - [[ATPulseAnalyzer]]
    - [[ATMinimization]]

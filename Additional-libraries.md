@@ -42,13 +42,16 @@ In addition, **boost** libraries are needed to compile pcl. With a previous inst
 
   make -j2
 
-  sudo make -j2 install
+  sudo make -j2 install   
 
 
 
 
 
-For the **full** install, just follow the instructions below:
+
+
+
+For the _full_ install, just follow the instructions below:
 * VTK (http://www.vtk.org/Wiki/VTK/Configure_and_Build) with QT:
 
   cd ~  

@@ -6,7 +6,7 @@
    - [[Install packages|How-to-install-packages]]
        1. [[FairSoft]]
        2. [[FairRoot]]
-       3. [[New! VTK - Point Cloud Library]]
+       3. [[Additional libraries required: eigen, flann, PCL]]
        4. [[ATTPCROOT]]
    - [[Basic use of ATTPCROOT]]
        - [[Preparing the detector geometry]]

@@ -45,10 +45,7 @@ In addition, **boost** libraries are needed to compile pcl. With a previous inst
   sudo make -j2 install   
 
 
-
-
-
-
+-----------------------------------------------------------------------------------
 
 
 For the _full_ install, just follow the instructions below:

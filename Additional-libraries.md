@@ -15,9 +15,7 @@ For PLC, I recommend to install ccmake (cmake curses interface) to disable the o
 
   Download the tar from http://www.cs.ubc.ca/research/flann/
   
-  Unpack it and create build folder inside flann folder. Go to the build folder and cmake ../ and then make and make  
-
-install.
+  Unpack it and create build folder inside flann folder. Go to the build folder and cmake ../ and then make install.
 
 * **Eigen3** (mplate library for linear algebra: matrices, vectors, numerical solvers, and related algorithms)
   

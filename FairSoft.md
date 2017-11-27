@@ -59,9 +59,8 @@ There are several libraries needed to install FairSoft (detailed explanation in 
 After installing these packages one has to create a folder in the home directory and pull FairSoft from github:
 * - cd ~
 * - mkdir fair_install (for example)
-* - git clone https://github.com/FairRootGroup/FairSoft fairsoft_mar15 (It is recommended to check for updates)
+* - git clone https://github.com/FairRootGroup/FairSoft fairsoft.source (It is recommended to check on their website which OS systems the new release has been tested with, it is hard to install FairSoft with an untested OS, so be sure to take the correct release for your OS)
 * - (Optional: check for new patches and tags with git tag)
-* - git checkout -b jul15p1 jul15p1
 * - ./configure.sh
 
 * Answer the questions depending on your OS:
@@ -81,7 +80,7 @@ After installing these packages one has to create a folder in the home directory
 * 3) Optimize
 * 4) Quit
 
-3.- Would you like to install ROOT 6 instead of ROOT 5?
+3.- Would you like to install ROOT 6 instead of ROOT 5? (ATTENTION:: this question doesn't appear anymore in the newest versions of FairSoft as it is automatically installing a ROOT6 version in the packages)
 Choosing 'Yes' will build ROOT 6 for testing purposes
 The default option is 'No' which builds the well tested ROOT 5 package.
 *  **1) Yes**
@@ -111,16 +110,18 @@ The default option is 'No' which builds the well tested ROOT 5 package.
  An installation in the source directory is not possible any longer.
  Please enter the full path of the installation directory
 
-* path: ~/fair_install/FairSoftInst_test  (You should put the destination here)
+* path: ~/fair_install/FairSoft_Inst  (You should put the destination here)
 
-7.- Is /home/ayyadlim/fair_install/FairSoftInst_test the correct path?
+7.- Is /home/ayyadlim/fair_install/FairSoft_Inst the correct path?
 * 1) No
 * **2) Yes**
 * 3) Quit
 
 I got an error since libcurl was not installed (In Fedora **sudo yum -y install curl-devel**)
 
-Then, the installations starts downloading and installing every package. Once this is done one has to export the SIMPATH variable:
+Then, the installations starts downloading and installing every package. Once this is done one has to export the SIMPATH variable, and the ROOTSYS variable (you can put all this in a function in your bash script, if you have another ROOT or GEANT4 version to avoid for conflicts):
 
-* export SIMPATH=~/fair_install/FairSoftInst_test
+* export SIMPATH=~/fair_install/FairSoft_Inst
+* export ROOTSYS=~/fair_install/FairSoft_Inst
+* export 
 

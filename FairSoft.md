@@ -87,9 +87,12 @@ Then, answer the questions depending on your OS:
 * 3) Optimize
 * 4) Quit
 
-3.- Would you like to install ROOT 6 instead of ROOT 5? (ATTENTION:: this question doesn't appear anymore in the newest versions of FairSoft as it is automatically installing a ROOT6 version in the packages)
+3.- Would you like to install ROOT 6 instead of ROOT 5? 
 Choosing 'Yes' will build ROOT 6 for testing purposes
 The default option is 'No' which builds the well tested ROOT 5 package.
+
+**ATTENTION**: this question doesn't appear anymore in the newest versions of FairSoft as it is automatically installing a ROOT6 version in the packages.
+
 *  **1) Yes**
 * 2) No (Currently testing it)
 * 3) Quit

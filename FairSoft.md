@@ -124,9 +124,3 @@ Then, the installations starts downloading and installing every package. Once th
 
 * export SIMPATH=~/fair_install/FairSoftInst_test
 
-
-=====================================================================
-
-Notes on package version:
-
-Using Mac OSX 10.11 El Capitan, we need to get the nov15p3 patch for FairSoft, with patches applied as some packages have changed places on the web: gtest (Google Test), pythia6. Just change the path in scripts/package_versions.sh and check the corresponding scripts/install_***.sh for the extension of the file.

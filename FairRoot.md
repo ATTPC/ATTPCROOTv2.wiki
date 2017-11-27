@@ -7,7 +7,7 @@ FAIRROOT contains the base classes used by ATTPCROOT. The package is develop at 
 * git checkout -b v-15.07a v-15.07a (This is the last version at this moment)
 * mkdir build
 * cd build
-* cmake -DCMAKE_INSTALL_PREFIX=~/fair_install/FairRootInst_v15.07a ../ (You can change the name of the installation path) 
+* cmake -DCMAKE_INSTALL_PREFIX=~/fair_install/FairRootInst_v15.07a -DCMAKE_CXX_COMPILER=(compiler used for FairSoft) -DCMAKE_C_COMPILER=(...) ../ (You can change the name of the installation path) 
 * make -j
 * make install
 

@@ -3,7 +3,7 @@ The installation of the ATTPCROOT framework is rather straightforward. Currently
 ```bash
 cd ~/fair_install
 git clone -b develop https://github.com/ATTPC/ATTPCROOTv2.git
-cd ATTPCROOT
+cd ATTPCROOTv2
 mkdir build
 cd build
 cmake ../

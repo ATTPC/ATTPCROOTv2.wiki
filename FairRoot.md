@@ -4,8 +4,8 @@ FAIRROOT contains the base classes used by ATTPCROOT. The package is developed a
 cd ~/fair_install (Where FairSoft is installed)
 git clone https://github.com/FairRootGroup/FairRoot.git
 cd FairRoot
-git tag      // optional command, you can check older versions with
-             // git reset --hard tagname
+git tag      # optional command, you can check older versions with
+             # git reset --hard tagname
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_PREFIX=~/fair_install/FairRoot_Inst 

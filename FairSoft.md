@@ -2,6 +2,11 @@ FairSoft is a software package that includes the external software to compile an
 
 # **Pre-Requisites**
 There are several libraries needed to install FairSoft (detailed explanation in DEPENDENCIES txt file on FairSoft repository).
+First one should have installed:
+  - boost
+  - CMake
+
+Then other packages are needed that depend on the OS and are detailed below.
 
 ## MacOS
 

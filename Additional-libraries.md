@@ -52,8 +52,8 @@ cd pcl-pcl-1.X.X
 mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release ../ (or ccmake ../)  
-make -j2
-sudo make -j2 install   
+make -j(number of cores)
+sudo make -j(number of cores) install   
 ```
 
 # Full Install
@@ -69,7 +69,7 @@ wget http://download.qt-project.org/official_releases/qt/X.X/X.X.X/qt-everywhere
 tar xzf qt-everywhere-opensource-src-X.X.X.tar.gz
 cd qt-everywhere-opensource-src-X.X.X
 ./configure # go through the dialogue 
-make -j<# of cores>
+make -j(number of cores)
 sudo make install
 cd ~/
 git clone git://vtk.org/VTK.git
@@ -79,5 +79,5 @@ cmake -DQT_QMAKE_EXECUTABLE:PATH=/path/to/qt-X.X.X-build/qt-everywhere-opensourc
       -DVTK_Group_Qt:BOOL=ON \
       -DBUILD_SHARED_LIBRARIES:BOOL=ON \
       /path/to/VTK
-make -j<# of cores>
+make -j(number of cores)
 sudo make install

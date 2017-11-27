@@ -1,7 +1,7 @@
 FairSoft is a software package that includes the external software to compile and run FairRoot and FairSoft. The package can be installed through git either in any Linux distro (succesfully tested in Fedora/Red Hat, Scientific Linux, Ubuntu/Debian and MacOs Yosemite and Mavericks. In order to avoid permission problems, it is better to install it in any folder below the home directory. Here is the link to the github account of FairSoft: https://github.com/FairRootGroup/FairSoft and a link the official webpage and forums: https://fairroot.gsi.de.
 
 # **Pre-Requisites**
-There are several libraries needed to install FairSoft (detailed explanation in DEPENDENCIES txt file on FairSoft repository). In summary:
+There are several libraries needed to install FairSoft (detailed explanation in DEPENDENCIES txt file on FairSoft repository).
 
 ## MacOS
 

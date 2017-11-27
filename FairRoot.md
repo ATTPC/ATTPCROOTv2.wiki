@@ -11,7 +11,7 @@ cd build
 cmake -DCMAKE_INSTALL_PREFIX=~/fair_install/FairRoot_Inst 
       -DCMAKE_CXX_COMPILER=(FairSoft compiler) 
       -DCMAKE_C_COMPILER=(FairSoft compiler) ../
-make -j
+make -j(number of cores)
 make install
 ```
 

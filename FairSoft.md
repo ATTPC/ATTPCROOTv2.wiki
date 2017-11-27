@@ -121,7 +121,12 @@ I got an error since libcurl was not installed (In Fedora **sudo yum -y install 
 
 Then, the installations starts downloading and installing every package. Once this is done one has to export the SIMPATH variable, and the ROOTSYS variable (you can put all this in a function in your bash script, if you have another ROOT or GEANT4 version to avoid for conflicts):
 
-* export SIMPATH=~/fair_install/FairSoft_Inst
-* export ROOTSYS=~/fair_install/FairSoft_Inst
-* export 
+```C++
+export SIMPATH=~/fair_install/FairSoft_Inst
+
+export ROOTSYS=~/fair_install/FairSoft_Inst
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ROOTSYS/lib
+export PATH=$PATH:$ROOTSYS/bin
+```
+ 
 

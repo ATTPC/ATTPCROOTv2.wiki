@@ -33,7 +33,7 @@ mplate library for linear algebra: matrices, vectors, numerical solvers, and rel
   
 Download at http://eigen.tuxfamily.org/index.php?title=Main_Page 
 
-Exactly same procedure as Flann.
+Same procedure as Flann (except make is not needed as Eigen3 is a header library, sudo make install is needed though).
 
 
 **IMPORTANT**: PCL MUST be linked with the dynamic version of FLANN (libflann_cpp.so). The easiest way is to delete the static libraries if they are not needed (libflann_cpp_s.a). This is similiar to the OpenCV implementation of FLANN.

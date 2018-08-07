@@ -3,8 +3,8 @@ script folder which can be used to download and build each package from the sour
 
 Pre-requisites for installation: boost, cmake, (ccmake for pcl recommended).
 
-* The _minimal_ install consists of flann, eigen and pcl. 
-* The _full_ installation (with visualization) requires also Qt4/5 and VTK (these are explained at the bottom of this page). 
+* The _minimal_ install consists of flann, eigen, pcl, and hdf5. 
+* The _full_ installation (with visualization) requires also Qt4/5 and VTK (these are explained at the bottom of this page and are NOT necessary for most users). 
 
 I recommend to follow the minimal install. 
 Follow the instructions below for flann (don't forget to delete static libraries as explained in PCL section) and eigen. 
@@ -54,6 +54,20 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release ../ (or ccmake ../)  
 make -j(number of cores)
 sudo make -j(number of cores) install   
+```
+
+## **hdf5** library 
+
+Download the source code from https://www.hdfgroup.org/downloads/hdf5/source-code/#cmake
+  
+Unpack and compile with:
+
+```bash
+cd ~/path_to_hdf5/hdf5-X.X.X
+mkdir build
+cd build
+cmake ../
+make -j(# of cores)
 ```
 
 # Full Install

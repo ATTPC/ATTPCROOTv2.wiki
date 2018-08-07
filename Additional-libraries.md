@@ -58,7 +58,7 @@ sudo make -j(number of cores) install
 
 ## **hdf5** library 
 
-Download the source code from https://www.hdfgroup.org/downloads/hdf5/source-code/#cmake
+Download the source code from https://www.hdfgroup.org/downloads/hdf5/source-code/
   
 Unpack and compile with:
 

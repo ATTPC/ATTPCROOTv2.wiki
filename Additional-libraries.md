@@ -67,7 +67,8 @@ cd ~/path_to_hdf5/hdf5-X.X.X
 mkdir build
 cd build
 cmake ../
-make -j(# of cores)
+make -j(number of cores)
+make install
 ```
 
 # Full Install

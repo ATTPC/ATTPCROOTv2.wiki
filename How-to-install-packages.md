@@ -6,4 +6,16 @@ In order to use this framework, here are the dependent packages needed before yo
 
 Once all those packages are installed, you can go to the ATTPCROOT installation page.
 
+As of September 2018, the ATTPCROOTv2 code has been compiled with the following versions:
+- FairSoft may18,
+- FairRoot 17.10,
+- boost 1.67.0, 
+- CMake 3.12.0, 
+- flann 1.9.1,
+- eigen 3.3.3, 
+- pcl 1.8.0,
+- hdf5 1.10.2
 
+Operating systems tested:
+- Mac OS X 10.13 (High Sierra) & clang 10.0
+- Ubuntu 16.04.2 & 

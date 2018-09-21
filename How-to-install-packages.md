@@ -19,3 +19,7 @@ As of September 2018, the ATTPCROOTv2 code has been compiled with the following 
 Operating systems tested:
 - Mac OS X 10.13 (High Sierra) & clang 10.0
 - Ubuntu 16.04.2 & 
+- Debian GNU/Linux 8.11 & gcc 6.4.1
+
+
+If you are working in a server where the environment might change often (like CMake for example), consider using the tools provided in FairSoft to make sure everything is compiled with the same versions.

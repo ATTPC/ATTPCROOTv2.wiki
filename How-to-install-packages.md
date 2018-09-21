@@ -22,4 +22,4 @@ Operating systems tested:
 - Debian GNU/Linux 8.11 & gcc 6.4.1
 
 
-If you are working in a server where the environment might change often (like CMake for example), consider using the tools provided in FairSoft to make sure everything is compiled with the same versions.
+If you are working in a server where the environment might change often, consider using CMake provided in FairSoft to make sure everything is compiled with the same versions.

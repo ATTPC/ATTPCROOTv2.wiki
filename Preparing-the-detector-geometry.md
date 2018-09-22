@@ -11,3 +11,10 @@ In the ATTPCROOTv2/geometry folder, the different detector geometries available 
 * ATTPC_v1_1.C               
 * ATTPC_v1_2.C               
 
+If the geometries are labelled Proto, they are using the half-size detector with 256 channels. Otherwise, they are are using the full-scale detector.
+
+To upload a geometry, one can simply compile the file of interest, e.g.:
+`root ATTPC_v1_1.C`
+
+If the compilation is successful, the RunEve window will appear with the detector cylinder without producing errors in the code.
+

@@ -16,5 +16,4 @@ If the geometries are labelled Proto, they are using the half-size detector with
 To upload a geometry, one can simply compile the file of interest, e.g.:
 `root ATTPC_v1_1.C`
 
-If the compilation is successful, the RunEve window will appear with the detector cylinder without producing errors in the code.
-
+If the compilation is successful, the RunEve window will appear with the detector cylinder without producing errors in the code. Two files should have been created: `ATTPC_v1.1.root, ATTPC_v1.1_geomanager.root`

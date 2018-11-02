@@ -71,7 +71,9 @@ It is recommended to check on their website which OS systems the new release has
 ```C++
 cd ~
 mkdir fair_install (for example)
+cd fair_install
 git clone https://github.com/FairRootGroup/FairSoft fairsoft.source 
+cd fairsoft.source
 ./configure.sh
 ```
 

@@ -56,6 +56,8 @@ make -j(number of cores)
 sudo make -j(number of cores) install   
 ```
 
+PCL Cmake command for custom installation folders: cmake ../  -DEIGEN_INCLUDE_DIR=/mnt/simulations/attpcroot/fair_install_2020/eigen-3.3.6/include/eigen3/ -DFLANN_LIBRARY=/mnt/simulations/attpcroot/fair_install_2020/flann_1.9.1_inst/lib/libflann.so.1.9.1 -DFLANN_INCLUDE_DIR=/mnt/simulations/attpcroot/fair_install_2020/flann_1.9.1_inst/include/ -DCMAKE_INSTALL_PREFIX=/mnt/simulations/attpcroot/fair_install_2020/pcl_1.9.1_inst/ -DBOOST_ROOT=/mnt/simulations/attpcroot/fair_install_2020/FairSoft/basics/boost/ ../
+
 ## **hdf5** library 
 
 Download the source code from https://www.hdfgroup.org/downloads/hdf5/source-code/

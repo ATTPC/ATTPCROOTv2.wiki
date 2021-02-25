@@ -1,4 +1,4 @@
-Pull requests submitted should have the code formatted in the [ROOT style](https://root.cern/contribute/coding_conventions/). Some import parts of this style are highlighted bellow.
+Pull requests submitted should have the code formatted in the [ROOT style](https://root.cern/contribute/coding_conventions/). Some import parts of this style are highlighted below.
 
 ## Forward declarations vs including headers
 Never include a header file when a forward declaration is sufficient. Only include header files for base classes or classes that are used by value in the class definition in a class header. Instead, you should put the majority of your `#include` statements in the source file with the class implementation.
@@ -9,6 +9,8 @@ Each folder in the root directory names `AtName` will build into a shared object
 All data members of a class should be private or protected and begin with the letter `f`, followed by a capital letter. Boolean flags should begin with the letter `k`. All member functions should begin with a capital letter. Private data members should be declared first, followed by the private static members, the private methods and the private static methods. Then the protected members and methods and finally the public methods. 
 
 Avoid raw c types for anything that might be written to disk (any member variable), instead use ROOT defined types like `Int_t` defined in `Rtypes.h`. If any changes are made to the memory layout of a class, the version number in the ROOT macro `ClassDef` needs to be incremented. If the class overrides any virtual function, the macro `ClassDefOverride` should be used instead.
+
+All source files should have the extension `.cxx` and all headers should have the extension `.h`.
 
 ## Formatting code for submissions
 

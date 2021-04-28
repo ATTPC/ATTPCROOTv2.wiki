@@ -21,3 +21,8 @@ AtFilterTask *filterTask = new AtFilterTask(filter); //Create the task
 filterTask->SetPersistence(true); //Set task parameters
 run->AddTask(filterTask); //Add the task to the run
 ```
+
+## Implemented filters
+
+### AtFilterDivide
+This filter simply divides each trace by the divisor set by the user.

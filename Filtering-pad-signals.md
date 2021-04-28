@@ -1,4 +1,4 @@
-The code supports filtering raw data before the pulse shape analysis task is done. This is done with the task `AtFilterTask`. The behavior of the filter is defined by a class that extends the interface `AtFilter`.
+The code supports filtering raw data before the pulse shape analysis task is done. This is done with the task `AtFilterTask`. The behavior of the filter is defined by a class that extends the interface `AtFilter`. This task will read the branch `"AtRawEvent"` and create a clone of each event in the branch `"AtRawEventFiltered"` filtering every non-aux pad based on the desired filter.
 
 ## AtFilter interface
 The interface, [AtFilter](https://github.com/ATTPC/ATTPCROOTv2/blob/develop/AtReconstruction/AtFilter/AtFilter.h) that defines a filter must implement three functions

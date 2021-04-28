@@ -1,7 +1,7 @@
 The code supports filtering raw data before the pulse shape analysis task is done. This is done with the task `AtFilterTask`. The behavior of the filter is defined by a class that extends the interface `AtFilter`.
 
 ## AtFilter interface
-The interface that defines a filter must implement three functions
+The interface, [AtFilter](https://github.com/ATTPC/ATTPCROOTv2/blob/develop/AtReconstruction/AtFilter/AtFilter.h) that defines a filter must implement three functions
 - `void Init()` which is called during the Init stage of analysis
 - `void Filter(Int_t *rawADC)` which defines the filter's effect on the raw ADC channels in a pad
 - `void Filter(Double_t *Adc)` which defines the filter's effect on the baseline subtracted ADC values in a pad

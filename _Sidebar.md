@@ -21,6 +21,7 @@
 - Documentation
    - [[ATDecoder]]
    - [[ATPulseAnalyzer]]
+   - [[Filtering pad signals]]
    - [[ATMinimization]]
    - [[ATRansac]]
    - [[ATAnalysis]]

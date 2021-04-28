@@ -3,8 +3,8 @@ The code supports filtering raw data before the pulse shape analysis task is don
 ## AtFilter interface
 The interface that defines a filter must implement three functions
 - `void Init()` which is called during the Init stage of analysis
-- 'void Filter(Int_t *rawADC)` which defines the filter's effect on the raw ADC channels in a pad
-- 'void Filter(Double_t *Adc)` which defines the filter's effect on the baseline subtracted ADC values in a pad
+- `void Filter(Int_t *rawADC)` which defines the filter's effect on the raw ADC channels in a pad
+- `void Filter(Double_t *Adc)` which defines the filter's effect on the baseline subtracted ADC values in a pad
 
 While these functions must all be defined, they can be left empty. For example, if you only want to apply the filter to the raw ADC values you can make the second `Filter` function a no-op.
 

@@ -20,12 +20,14 @@ run->AddTask(psaTask); //Add the task to the analysis run
 
 ## Implemented PSA methods
 
-### PSA Simple
+### AtPSASimple
 
-### PSA Simple 2
+### AtPSASimple2
 
-### PSA Filter
+### AtPSAFilter
 
-### PSA Proto
+### AtPSAProto
 
-### PSA Full
+### AtPSAProtoFull
+
+### AtPSAFull

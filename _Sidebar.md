@@ -20,7 +20,7 @@
 
 - Documentation
    - [[ATDecoder]]
-   - [[ATPulseAnalyzer]]
+   - [[Pulse shape analysis]]
    - [[Filtering pad signals]]
    - [[ATMinimization]]
    - [[ATRansac]]

@@ -1,4 +1,4 @@
-https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow.markdown#user-content-process-pull-requests
+From Anar Manafov guide. Please refer to the link for a detailed explanation. https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow.markdown#user-content-process-pull-requests
 
 ### Request to pull
 

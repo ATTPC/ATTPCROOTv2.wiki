@@ -31,3 +31,39 @@ https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow.markdown#user
 1. Request to pull. Let your release manager know that you want your patch to be merged with the central dev branch. Use a simple email or github to send a pull request.
 
 **Stop working on the featureXXX branch, after you sent a request to pull. Create a new branch for any other feature/ticket/bug.**
+
+### Process pull requests
+You can process pull requests automatically if you are using GitLab or GitHub. Both vendors offer users a possbility to use fast forward merging.
+
+GitLab: https://docs.gitlab.com/ee/user/project/merge_requests/fast_forward_merge.html ("Fast-forward merge")
+
+GitHub: https://help.github.com/articles/merging-a-pull-request/ ("Rebase and merge")
+
+1. update
+
+    ~~~~~~~~~~~~~~~~~~~~~
+    git fetch origin
+    git fetch mainrepo
+    ~~~~~~~~~~~~~~~~~~~~~
+    
+1. Add the developer's repo to your remotes. You need to do it only once per developer, when you for the first time fetch from this developer
+
+    ~~~~~~~~~~~~~~~~~~~~~
+    git remote add dev_name developerrepo_url
+    git fetch dev_name
+    ~~~~~~~~~~~~~~~~~~~~~
+    
+1. Now merge the changes the developer has provided
+
+    ~~~~~~~~~~~~~~~~~~~~~
+    git checkout -f dev
+    git rebase mainrepo/dev
+    git merge --ff-only dev_name/featureXXX
+    ~~~~~~~~~~~~~~~~~~~~~
+   If there are conflicts or git says, that it can't use fast forward, than reject the request and ask developer to rebase from the main dev branchy again, fix conflicts if needed and send a new pull request.
+   
+1. If no conflicts are found, push this commit to the main dev branch:
+
+    ~~~~~~~~~~~~~~~~~~~~~
+    git push mainrepo dev:dev
+    ~~~~~~~~~~~~~~~~~~~~~

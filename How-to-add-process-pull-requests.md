@@ -1,0 +1,1 @@
+https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow.markdown#user-content-process-pull-requests

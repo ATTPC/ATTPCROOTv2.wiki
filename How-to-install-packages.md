@@ -21,6 +21,7 @@ Operating systems tested:
 - Ubuntu 16.04.2 & 18.04
 - Debian GNU/Linux 8.11 & gcc 6.4.1
 - Centos 8 with gcc 8.1 (for FairSoft jun19p1 and FairRoot v18.4.0)
+- openSUSE Leap 15.3 (FairSoft jun19p3 and FairRoot v18.4.0)
 
 
 If you are working in a server where the environment might change often, consider using CMake provided in FairSoft to make sure everything is compiled with the same versions.

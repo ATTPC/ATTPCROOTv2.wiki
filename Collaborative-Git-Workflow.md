@@ -54,7 +54,7 @@ This guide is split into three main sections. First is an overview of the workfl
 * Use `git pull --rebase` to avoid merges from upstream commits (**ONLY IN PRIVATE HISTORY**)
 
 ## Branches
-There are only two long-term branches that should have active development branches **develop** and **main**. You can see which local branches have been merged/not merged into develop using `git branch --merged upstream/develop`/`git branch --no-merged upstream/develop`
+There are only two long-term branches that should have active development **develop** and **main**. You can see which local branches have been merged/not merged into develop using `git branch --merged upstream/develop`/`git branch --no-merged upstream/develop`
 
 ### Main branch (public)
 * Has all released versions, tagged by version number (following [semantic versioning](https://semver.org/))
@@ -63,9 +63,9 @@ There are only two long-term branches that should have active development branch
 * Only managers have write permissions.
 
 ### Develop branch (public)
-* Inherited from lasted main.
-* Branch for development. Changes should come through pull requests
-* Should rebased from main whenever main changes (this is why developers should **NOT** commit directly to develop)
+* Inherited from last commit on main.
+* Branch for development. Changes should come through pull requests.
+* Should rebase on main whenever main changes (this is why developers should **NOT** commit directly to develop)
 
 ### Hotfix branch (private)
 Is something went very wrong on the release branch (main) a small branch can be spun out to fix the problem from main, merged into main, and then develop rebased against main. This branch should then be promptly deleted.

@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 The purpose of this guide is to provide developers, including those newer to using git for collaborative work, a guide for using git collaboratively. This is adapted from the [guide](https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow.markdown) of Anar Manafov for git workflows for development teams. The golden rule of collaborative git development is:
 
@@ -65,6 +65,47 @@ Feature branches should be deleted as soon as their commits are merged into the 
 # Common tasks for developers
 
 ## Preparing the environment
+
+1. Setup git configuration:
+
+    ```
+    git config --global branch.autosetuprebase always
+    git config --global user.name "FirsName LastName"
+    git config --global user.email johndoe@example.com
+    git config --global core.ignorecase false
+    ```
+This will set up the name/email attached to commits you push. `branch.autosetuprebase` will change the default behavior of `git pull` when the branch you are on is setup to track another branch. By default `git pull` will do a `git merge`, this changes the behavior so it will `git rebase` instead. This is useful for feature branches which should always be setup to track upstream/develop. If for some reason you want to use the default behavior of a merge instead of a rebase, you can `git fetch` and then `git merge` your feature branch. Honestly, `git pull` is two operations masquerading as one, so if you want full control you should probably just avoid it but it works well for keeping a feature branch up to date with minimal fuss.
+
+1. Using GitHub fork the main repo (https://github.com/ATTPC/ATTPCROOTv2)
+
+1. Create a local copy of the forked repo:
+
+    ```
+    git clone url_of_forked_repo
+    ```
+GitHub no longer lets you authenticate using a password through HTTPS, so you either need to use the HTTP link (https://github.com/UserName/ATTPCROOTv2.git) and setup a [Personal Authentication Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) or use the SSH link (git@github.com:UserName/ATTPCROOTv2.git) and setup an [SSH key to autheticate](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
+
+1. Now when your **origin** points to your fork. You need to add the main repo to your remotes as well. You should have "origin --> you fork" and "upstream --> https://github.com/ATTPC/ATTPCROOTv2.git". You can also use the SSH link for the upstream if desired. 
+
+    ```
+    git remote add upstream https://github.com/ATTPC/ATTPCROOTv2.git
+    git fetch upstream
+    ```
+
+1. Create a local develop branch (note this is NOT setup to track upstream/develop).
+
+    ```
+    git checkout -b develop upstream/develop
+    ```
+
+1. Push the local develop branch to your remote (forked repo) and set the tracked remote to origin
+
+    ```
+    git push -u origin develop
+    ```
+
+## Create a feature branch
+
 
 ### Request to pull
 

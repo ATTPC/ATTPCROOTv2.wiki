@@ -8,6 +8,30 @@ The purpose of this guide is to provide developers, including those newer to usi
 
 This guide is split into three main sections. First is an overview of the workflow, the second is actual git commands for common tasks in the workflow for developers, third is actual git commands for common tasks in the workflow for managers.
 
+**Table of Contents** 
+
+- [Introduction](#user-content-introduction)
+- [The workflow](#user-content-the-workflow)
+    - [Definitions](#user-content-definitions)
+    - [Requirements and Tips](#user-content-requirements-and-tips)
+    - [Branches](#user-content-branches)
+        - [Main branch](#user-content-main-branch-public)
+        - [Develop branch](#user-content-develop-branch-public)
+        - [Hotfix branch](#user-content-hotfix-branch-private)
+        - [Feature branches](#user-content-feature-branch-or-non-critical-bug-fix-private)
+    - [Roles](#user-content-roles)
+- [Common developer tasks](#user-content-common-tasks-for-developers)
+	- [Prepare the environment](#user-content-prepare-the-environment)
+	- [Create a feature branch](#user-content-create-a-feature-branch)
+	- [Sync your feature branch](#user-content-sync-your-feature-branch)
+	- [Request to pull](#user-content-request-to-pull)
+- [Common manager tasks](#user-content-common-tasks-for-managers)
+	- [Prepare the environment](#user-content-prepare-the-environment-1)
+	- [Process pull requests](#user-content-process-pull-requests)
+	- [Prepare a Release Candidate](#user-content-prepare-a-release-candidate)
+	- [Hot Fixes](#user-content-hot-fixes)
+- [Tips and HOWTOs](#user-content-tips-and-howtos)
+	- [How to recover after upstream branch was rebased](#user-content-how-to-recover-after-upstream-branch-was-rebased)
 
 # The workflow
 ![Workflow described in this document](https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow_fig1.png)
@@ -106,38 +130,95 @@ GitHub no longer lets you authenticate using a password through HTTPS, so you ei
 
 ## Create a feature branch
 
+1. Create a feature branch from the latest state of the upstream develop.
 
-### Request to pull
+    ~~~~~~~~~~~~~~~~~~~~~
+    git fetch upstream
+    git checkout -b featureXXX upstream/develop
+    ~~~~~~~~~~~~~~~~~~~~~
 
-1. Always rebase to the main dev before requesting to pull.
+1. Push the feature branch to your fork and track it
+    
+    ~~~~~~~~~~~~~~~~~~~~~    
+    git push -u origin featureXXX
+    ~~~~~~~~~~~~~~~~~~~~~
+
+## Sync your feature branch
+As often as possible sync your feature branch with the central dev.
+
+1. Sync:
+	
+	~~~~~~~~~~~~~~~~~~~~~
+	git fetch upstream
+	git checkout featureXXX
+	git rebase upstream/develop
+	~~~~~~~~~~~~~~~~~~~~~
+	* Resolve conflicts if any.
+	* Stage each modified file "git add <file_name>" after conflicts are resolved. 
+	* You can also use "git checkout --theirs/--ours <filename>" to help to resolve conflicts. 
+	* Use "git rebase --continue" to continue rebasing.    
+	
+1. push to you remote clone:
+	
+	~~~~~~~~~~~~~~~~~~~~~
+	git push origin featureXXX
+	~~~~~~~~~~~~~~~~~~~~~
+Most probably your local repo and the remote repo will be diverged at this point. Git will warn you that you are about to change the history and will not allow you to push.
+
+Please, revise the output to make sure that you are actually pushing to the right repo and only after that execute the following to force git to change the history.
+	
+    ~~~~~~~~~~~~~~~~~~~~~
+    git push -f origin featureXXX
+    ~~~~~~~~~~~~~~~~~~~~~
+	
+We recommend to do push in two steps intuitionally to prevent unwanted changes. We also recommend you include the branch you are intending to push to reduce the chance of errors.
+Even if you are 100% sure, **ALWAYS** first execute `git push` without `-f`. Revise the output. Check that the repo you are pushing is the the one you want and only then force push with `-f`.
+
+## Request to pull
+
+1. Always rebase to the upstream develop branch before requesting to pull.
 
     ~~~~~~~~~~~~~~~~~~~~~    
-    git fetch mainrepo
+    git fetch upstream
     git checkout featureXXX
-    git rebase mainrepo/dev
+    git rebase upstream/develop
     ~~~~~~~~~~~~~~~~~~~~~
     * Resolve conflicts if any.
     * Stage each modified file "git add <file_name>" after conflicts are resolved. 
     * You can also use "git checkout --theirs/--ours <filename>" to help to resolve conflicts. 
     * Use "git rebase --continue" to continue rebasing.
 
+1. Run clang-format on every file you have touched. Check to see if there are any more Doxygen comments you should add.
+    
+    ~~~~~~~~~~~~~~~~~~~~~    
+    clang-format -i file1 file2 ...
+    ~~~~~~~~~~~~~~~~~~~~~
+
+If you lost track you can run clang-format on every cxx/h file in the repository using the script [`formatAll.sh`](https://github.com/ATTPC/ATTPCROOTv2/blob/develop/scripts/formatAll.sh)
+    
+    ~~~~~~~~~~~~~~~~~~~~~    
+    $VMCWORKDIR/scripts/formatAll.sh
+    ~~~~~~~~~~~~~~~~~~~~~
+
 1. Squash all of your commits. Once your code is perfect, clean up its history.
 
     ~~~~~~~~~~~~~~~~~~~~~    
-    git rebase -i mainrepo/dev
+    git rebase -i upstream/develop
     ~~~~~~~~~~~~~~~~~~~~~
     
-    **It is very important for the history of the main repository that all of your commits are squashed. In the future nobody is interested to see your "cosmetic changes" commits or commits related to any other minor changes. The best way to introduce a feature is to introduce it as a patch. This is why, do squash all your commits into one, write a good proper comment before requesting to pull your code.**
+    **It is very important for the history of the main repository that all of your commits are squashed. In the future nobody is interested to see your "cosmetic changes" commits or commits related to any other minor changes. The best way to introduce a feature is to introduce it as a patch. This is why you should squash all your commits into one, or few, and write a good proper comment before requesting to pull your code.**
     
 1. Push your changes to your remote repo. You may need to use "push -f" since after the rebase your remote repo can be diverged from the local repo. 
 
     ~~~~~~~~~~~~~~~~~~~~~    
-    git push -f origin
+    git push -f origin featureXXX
     ~~~~~~~~~~~~~~~~~~~~~
 
-1. Request to pull. Let your release manager know that you want your patch to be merged with the central dev branch. Use a simple email or github to send a pull request.
+1. Request to pull. Let the managers know that you want your patch to be merged with the central develop branch. The best way is to use GitHub to send a pull request.
 
 **Stop working on the featureXXX branch, after you sent a request to pull. Create a new branch for any other feature/ticket/bug.**
+
+# Common tasks for managers
 
 ### Process pull requests
 You can process pull requests automatically if you are using GitLab or GitHub. Both vendors offer users a possbility to use fast forward merging.
@@ -174,3 +255,75 @@ GitHub: https://help.github.com/articles/merging-a-pull-request/ ("Rebase and me
     ~~~~~~~~~~~~~~~~~~~~~
     git push mainrepo dev:dev
     ~~~~~~~~~~~~~~~~~~~~~
+# Tips and HOWTOs
+
+## How to recover after upstream branch was rebased.
+The following tip will help us to recover in cases when you or your colleague had to change something in the history of a high level branch (our upstream). 
+It can be easily the case when you need to change history (rebase, move/delete/squash commits, etc.) of the DEV branch, for example. When the history of dev branch is changed, then all branches inherited from it (feature branches) will have problems to rebase on it, because all commits, which differ you from the dev branch will be consider by git as new (your) changes and it will try to merge them.
+
+Let's take an example.
+Dev before change of the history and F is your feature branch:
+    
+    ~~~~~~~~~~~~~~~~~~~~~
+    C0
+    |
+    C1
+    |
+    C2
+    |\
+    C3 cf1
+    C4 cf2
+     ~~~~~~~~~~~~~~~~~~~~~
+     
+     
+‘DEV’ has C1,C2,C3,C4
+‘F’ has C1,C2,cf1,cf2
+
+After the change of the history of the DEV it looks like:
+
+    ~~~~~~~~~~~~~~~~~~~~~
+    C0
+    |
+    C1x
+    |
+    C2x
+    |   
+    C3x
+    C4x
+    ~~~~~~~~~~~~~~~~~~~~~
+    
+And F still looks like:
+
+    ~~~~~~~~~~~~~~~~~~~~~
+    C0
+    |
+    C1
+    |
+    C2
+    |
+    cf1
+    |
+    cf2
+    ~~~~~~~~~~~~~~~~~~~~~
+    
+For git commits C1, C2 is now different from the commits C1x, C2x from the DEV branch. 
+To avoid merging nightmare and duplications of the commits we have to just change the parent commit of our commits in the feature branch. The commits cf1, cf2 is our commits belonging to the new feature. At the moment their parent is C2.
+
+So, what basically happened is that our feature branch is not forked from the changed DEV anymore. But we want it to depend on the DEV. What we need is only to move commits of the feature branch to a new parent - C2x.
+
+Fortunately git can easily help us to fix our problem. Checkout your feature branch you want to fix and execute the following:
+
+    ~~~~~~~~~~~~~~~~~~~~~
+    git fetch mainrepo
+    git rebase --onto mainrepo/dev dev F
+    ~~~~~~~~~~~~~~~~~~~~~
+    
+This basically says, “Check out the F branch, figure out the patches from the common ancestor of the mainrepo/dev and our local dev (which is not changed yet) branches, and then replay them onto master.”
+If you don't have a local, unchanged version of the DEV branch, then you can even manually find out the commit ID, which is the last common between the new DEV and your F branch and execute:
+
+    ~~~~~~~~~~~~~~~~~~~~~
+    git rebase --onto <new-parent> <old-parent> F
+    ~~~~~~~~~~~~~~~~~~~~~
+
+
+[HERE find more on this](http://git-scm.com/book/en/Git-Branching-Rebasing)

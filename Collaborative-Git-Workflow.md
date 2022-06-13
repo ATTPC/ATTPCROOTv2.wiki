@@ -68,7 +68,7 @@ There are only two long-term branches that should have active development **deve
 * Should rebase on main whenever main changes (this is why developers should **NOT** commit directly to develop)
 
 ### Hotfix branch (private)
-Is something went very wrong on the release branch (main) a small branch can be spun out to fix the problem from main, merged into main, and then develop rebased against main. This branch should then be promptly deleted.
+If something went very wrong on the release branch (main) a small branch can be spun out to fix the problem from main, merged into main, and then develop rebased against main. This branch should then be promptly deleted.
 
 ### Feature branch or non-critical bug fix (private)
 These are were the bulk of actual development will occur. This could also be a branch for a particular experiment or developer but that gets more difficult to maintain over time, so as much as possible we should stick to a branch per feature. These branches should be rebased against develop **as often as possible** to simplify future merging. You're only hurting yourself if you wait to rebase until you are ready to merge.

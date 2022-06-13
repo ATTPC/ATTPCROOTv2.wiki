@@ -77,9 +77,9 @@ Rebasing is important to keep new commits together for squashing if deemed neces
 
 Whenever the feature is ready it can be merged into develop with a fast forward merge (you've been rebasing regularly right?). 
 
-It is recommended to keep feature branches even with upstream/develop after their merge with develop. It will simplify fine tuning in case if the feature represented by the branch will be reverted from the dev for additional development or fixes/corrections.
+It is recommended to keep feature branches even with upstream/develop after their merge with develop. It will simplify fine tuning in case if the feature represented by the branch will be reverted from the develop for additional development or fixes/corrections.
 
-Feature branches should be deleted as soon as their commits are merged into the master via the dev branch.
+Feature branches should be deleted as soon as their commits are merged into main via the develop branch.
 
 ## Roles
 

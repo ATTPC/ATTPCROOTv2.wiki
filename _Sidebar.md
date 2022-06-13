@@ -5,7 +5,7 @@
    - [[For developers]]
        - [Coding conventions](Coding-conventions)
        - [Add new classes](How-to-add-new-classes)
-       - [Git Workflow](How-to-prepare-and-process-pull-requests)
+       - [Git Workflow](Collaborative-git-workflow)
    - [[Install packages|How-to-install-packages]]
        1. [[FairSoft]]
        2. [[FairRoot]]

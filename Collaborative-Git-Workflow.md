@@ -88,7 +88,7 @@ Feature branches should be deleted as soon as their commits are merged into the 
 
 # Common tasks for developers
 
-## Preparing the environment
+## Prepare the environment
 
 1. Setup git configuration:
 
@@ -98,7 +98,7 @@ Feature branches should be deleted as soon as their commits are merged into the 
     git config --global user.email johndoe@example.com
     git config --global core.ignorecase false
     ```
-This will set up the name/email attached to commits you push. `branch.autosetuprebase` will change the default behavior of `git pull` when the branch you are on is setup to track another branch. By default `git pull` will do a `git merge`, this changes the behavior so it will `git rebase` instead. This is useful for feature branches which should always be setup to track upstream/develop. If for some reason you want to use the default behavior of a merge instead of a rebase, you can `git fetch` and then `git merge` your feature branch. Honestly, `git pull` is two operations masquerading as one, so if you want full control you should probably just avoid it but it works well for keeping a feature branch up to date with minimal fuss.
+    This will set up the name/email attached to commits you push. `branch.autosetuprebase` will change the default behavior of `git pull` when the branch you are on is setup to track another branch. By default `git pull` will do a `git merge`, this changes the behavior so it will `git rebase` instead. This is useful for feature branches which should always be setup to track upstream/develop. If for some reason you want to use the default behavior of a merge instead of a rebase, you can `git fetch` and then `git merge` your feature branch. Honestly, `git pull` is two operations masquerading as one, so if you want full control you should probably just avoid it but it works well for keeping a feature branch up to date with minimal fuss.
 
 1. Using GitHub fork the main repo (https://github.com/ATTPC/ATTPCROOTv2)
 
@@ -107,7 +107,7 @@ This will set up the name/email attached to commits you push. `branch.autosetupr
     ```
     git clone url_of_forked_repo
     ```
-GitHub no longer lets you authenticate using a password through HTTPS, so you either need to use the HTTP link (https://github.com/UserName/ATTPCROOTv2.git) and setup a [Personal Authentication Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) or use the SSH link (git@github.com:UserName/ATTPCROOTv2.git) and setup an [SSH key to autheticate](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
+    GitHub no longer lets you authenticate using a password through HTTPS, so you either need to use the HTTP link (https://github.com/UserName/ATTPCROOTv2.git) and setup a [Personal Authentication Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) or use the SSH link (git@github.com:UserName/ATTPCROOTv2.git) and setup an [SSH key to autheticate](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
 1. Now when your **origin** points to your fork. You need to add the main repo to your remotes as well. You should have "origin --> you fork" and "upstream --> https://github.com/ATTPC/ATTPCROOTv2.git". You can also use the SSH link for the upstream if desired. 
 
@@ -148,31 +148,30 @@ As often as possible sync your feature branch with the central dev.
 
 1. Sync:
 	
-	~~~~~~~~~~~~~~~~~~~~~
-	git fetch upstream
-	git checkout featureXXX
-	git rebase upstream/develop
-	~~~~~~~~~~~~~~~~~~~~~
-	* Resolve conflicts if any.
-	* Stage each modified file "git add <file_name>" after conflicts are resolved. 
-	* You can also use "git checkout --theirs/--ours <filename>" to help to resolve conflicts. 
-	* Use "git rebase --continue" to continue rebasing.    
+    ~~~~~~~~~~~~~~~~~~~~~
+    git fetch upstream
+    git checkout featureXXX
+    git rebase upstream/develop
+    ~~~~~~~~~~~~~~~~~~~~~
+    * Resolve conflicts if any.
+    * Stage each modified file "git add <file_name>" after conflicts are resolved. 
+    * You can also use "git checkout --theirs/--ours <filename>" to help to resolve conflicts. 
+    * Use "git rebase --continue" to continue rebasing.    
 	
 1. push to you remote clone:
 	
-	~~~~~~~~~~~~~~~~~~~~~
-	git push origin featureXXX
-	~~~~~~~~~~~~~~~~~~~~~
-Most probably your local repo and the remote repo will be diverged at this point. Git will warn you that you are about to change the history and will not allow you to push.
-
-Please, revise the output to make sure that you are actually pushing to the right repo and only after that execute the following to force git to change the history.
+    ~~~~~~~~~~~~~~~~~~~~~
+    git push origin featureXXX
+    ~~~~~~~~~~~~~~~~~~~~~
+    Most probably your local repo and the remote repo will be diverged at this point. Git will warn you that you are about to change the history and will not allow you to push.
+    Please, revise the output to make sure that you are actually pushing to the right repo and only after that execute the following to force git to change the history.
 	
     ~~~~~~~~~~~~~~~~~~~~~
     git push -f origin featureXXX
     ~~~~~~~~~~~~~~~~~~~~~
 	
-We recommend to do push in two steps intuitionally to prevent unwanted changes. We also recommend you include the branch you are intending to push to reduce the chance of errors.
-Even if you are 100% sure, **ALWAYS** first execute `git push` without `-f`. Revise the output. Check that the repo you are pushing is the the one you want and only then force push with `-f`.
+    We recommend to do push in two steps intuitionally to prevent unwanted changes. We also recommend you include the branch you are intending to push to reduce the chance of errors.
+    Even if you are 100% sure, **ALWAYS** first execute `git push` without `-f`. Revise the output. Check that the repo you are pushing is the the one you want and only then force push with `-f`.
 
 ## Request to pull
 
@@ -194,7 +193,7 @@ Even if you are 100% sure, **ALWAYS** first execute `git push` without `-f`. Rev
     clang-format -i file1 file2 ...
     ~~~~~~~~~~~~~~~~~~~~~
 
-If you lost track you can run clang-format on every cxx/h file in the repository using the script [`formatAll.sh`](https://github.com/ATTPC/ATTPCROOTv2/blob/develop/scripts/formatAll.sh)
+    If you lost track you can run clang-format on every cxx/h file in the repository using the script [`formatAll.sh`](https://github.com/ATTPC/ATTPCROOTv2/blob/develop/scripts/formatAll.sh)
     
     ~~~~~~~~~~~~~~~~~~~~~    
     $VMCWORKDIR/scripts/formatAll.sh
@@ -220,18 +219,52 @@ If you lost track you can run clang-format on every cxx/h file in the repository
 
 # Common tasks for managers
 
-### Process pull requests
-You can process pull requests automatically if you are using GitLab or GitHub. Both vendors offer users a possbility to use fast forward merging.
+## Prepare the environment
 
-GitLab: https://docs.gitlab.com/ee/user/project/merge_requests/fast_forward_merge.html ("Fast-forward merge")
+1. Setup git configuration:
 
-GitHub: https://help.github.com/articles/merging-a-pull-request/ ("Rebase and merge")
+    ```
+    git config --global branch.autosetuprebase always
+    git config --global user.name "FirsName LastName"
+    git config --global user.email johndoe@example.com
+    git config --global core.ignorecase false
+    ```
+   
+1. Using GitHub fork the main repo (https://github.com/ATTPC/ATTPCROOTv2)
+
+1. Create a local copy of the forked repo:
+
+    ```
+    git clone url_of_forked_repo
+    ```
+    
+1. Now when your **origin** points to your fork. You need to add the main repo to your remotes as well. You should have "origin --> you fork" and "upstream --> upstream_url". You can also use the SSH link for the upstream if desired. 
+
+    ```
+    git remote add upstream upstream_url_ssh_or_https
+    git fetch upstream
+    ```
+
+1. Create a local develop branch (note this is setup to track upstream/develop).
+
+    ```
+    git checkout -t -b develop upstream/develop
+    ```
+
+1. Push the local develop branch to your remote (forked repo) and set the tracked remote to origin
+
+    ```
+    git push -u origin develop
+    ```
+
+## Process pull requests
+You can process pull requests automatically if GitHub: https://help.github.com/articles/merging-a-pull-request/ ("Rebase and merge")
 
 1. update
 
     ~~~~~~~~~~~~~~~~~~~~~
     git fetch origin
-    git fetch mainrepo
+    git fetch upstream
     ~~~~~~~~~~~~~~~~~~~~~
     
 1. Add the developer's repo to your remotes. You need to do it only once per developer, when you for the first time fetch from this developer
@@ -244,8 +277,8 @@ GitHub: https://help.github.com/articles/merging-a-pull-request/ ("Rebase and me
 1. Now merge the changes the developer has provided
 
     ~~~~~~~~~~~~~~~~~~~~~
-    git checkout -f dev
-    git rebase mainrepo/dev
+    git checkout -f develop
+    git rebase upstream/develop
     git merge --ff-only dev_name/featureXXX
     ~~~~~~~~~~~~~~~~~~~~~
    If there are conflicts or git says, that it can't use fast forward, than reject the request and ask developer to rebase from the main dev branchy again, fix conflicts if needed and send a new pull request.
@@ -253,8 +286,9 @@ GitHub: https://help.github.com/articles/merging-a-pull-request/ ("Rebase and me
 1. If no conflicts are found, push this commit to the main dev branch:
 
     ~~~~~~~~~~~~~~~~~~~~~
-    git push mainrepo dev:dev
+    git push upstream develop:develop
     ~~~~~~~~~~~~~~~~~~~~~
+
 # Tips and HOWTOs
 
 ## How to recover after upstream branch was rebased.

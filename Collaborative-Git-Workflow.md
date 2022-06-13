@@ -3,10 +3,16 @@
 The purpose of this guide is to provide developers, including those newer to using git for collaborative work, a guide for using git collaboratively. This is adapted from the [guide](https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow.markdown) of Anar Manafov for git workflows for development teams. The golden rule of collaborative git development is:
 
 ***
-**Public history is immutable, atomic, and readable. Private history is disposable and malleable**
+#### **Public history is immutable, atomic, and readable. Private history is disposable and malleable**
 ***
 
-### Definitions
+This guide is split into three main sections. First is an overview of the workflow, the second is actual git commands for common tasks in the workflow for developers, third is actual git commands for common tasks in the workflow for managers.
+
+
+# The workflow
+![Workflow described in this document](https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow_fig1.png)
+
+## Definitions
 * remote: A repository on GitHub
 * upstream: The main repository [ATTPC/ATTPCROOTv2](https://github.com/ATTPC/ATTPCROOTv2)
 * origin: You're fork of the main repository
@@ -23,18 +29,42 @@ The purpose of this guide is to provide developers, including those newer to usi
 * Always specify the remote and branch when pushing
 * Use `git pull --rebase` to avoid merges from upstream commits (**ONLY IN PRIVATE HISTORY**)
 
-## The workflow
-![Workflow described in this document](https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow_fig1.png)
-
 ## Branches
 There are only two long-term branches that should have active development branches **develop** and **main**. You can see which local branches have been merged/not merged into develop using `git branch --merged upstream/develop`/`git branch --no-merged upstream/develop`
 
-#### Main branch
-* Has all released versions, tagged by version number (following [semantic versioning](https://semver.org/)
-* 
+### Main branch (public)
+* Has all released versions, tagged by version number (following [semantic versioning](https://semver.org/))
+* Nothing should be committed to main directly, all changes should be introduced though a `git merge --ff-only`
+* Main only moves forward, no changes to history are allowed.
+* Only managers have write permissions.
 
-When developing code that may be merged back into the main repository (upstream) through a pull request, it is best if all the development is done on a feature branch. This makes it easier to maintain, and keep up to date with upstream/develop
+### Develop branch (public)
+* Inherited from lasted main.
+* Branch for development. Changes should come through pull requests
+* Should rebased from main whenever main changes (this is why developers should **NOT** commit directly to develop)
 
+### Hotfix branch (private)
+Is something went very wrong on the release branch (main) a small branch can be spun out to fix the problem from main, merged into main, and then develop rebased against main. This branch should then be promptly deleted.
+
+### Feature branch or non-critical bug fix (private)
+These are were the bulk of actual development will occur. This could also be a branch for a particular experiment or developer but that gets more difficult to maintain over time, so as much as possible we should stick to a branch per feature. These branches should be rebased against develop **as often as possible** to simplify future merging. You're only hurting yourself if you wait to rebase until you are ready to merge.
+
+Rebasing is important to keep new commits together for squashing if deemed necessary. 
+
+Whenever the feature is ready it can be merged into develop with a fast forward merge (you've been rebasing regularly right?). 
+
+It is recommended to keep feature branches even with upstream/develop after their merge with develop. It will simplify fine tuning in case if the feature represented by the branch will be reverted from the dev for additional development or fixes/corrections.
+
+Feature branches should be deleted as soon as their commits are merged into the master via the dev branch.
+
+## Roles
+
+* Developer: Read/Write access to Feature and Hotfix branches. Read access to main and develop branches
+* Manager: Read/Write access to main and develop branches. 
+
+# Common tasks for developers
+
+## Preparing the environment
 
 ### Request to pull
 

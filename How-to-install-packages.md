@@ -1,27 +1,133 @@
-In order to use this framework, here are the dependent packages needed before you can install ATTPCROOT:
+# Installation instructions
+- [Dependencies](#dependencies)
+- [Installing on NSCL/FRIB cluster](#installation-on-frib-cluster)
+- [Installing on other systems](#installation-on-other-systems)
 
-1. [FairSoft](https://github.com/ATTPC/ATTPCROOTv2/wiki/FairSoft)
-2. [FairRoot](https://github.com/ATTPC/ATTPCROOTv2/wiki/FairRoot)
-3. eigen, flann, PCL [libraries](https://github.com/ATTPC/ATTPCROOTv2/wiki/Additional-libraries)
+## Dependencies
+The ATTPCROOT code depends on the following external packages, with tested version numbers:
 
-Once all those packages are installed, you can go to the ATTPCROOT installation page.
+- Required dependencies
+  - Compiler with support for C++14 standard
+  - CMake 3.15 or higher 
+  - [Xerces](https://xerces.apache.org/) (3.2.3)
+  - [FairSoft](https://github.com/FairRootGroup/FairSoft/releases/tag/apr21p2) (apr21 with ROOT fftw3 module)
+  - [FairRoot](https://github.com/FairRootGroup/FairRoot/releases/tag/v18.6.5) (18.6.5)
+  - [HDF5](https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.4/src/) (1.10.4)
+- Optional dependencies 
+  - [GenFit](https://github.com/Yassid/GenFit)
+  - [HiRAEVT](https://github.com/nscl-hira/HiRAEVT)
+  - [IWYU](https://github.com/include-what-you-use/include-what-you-use) for static analysis
+- Deprecated dependencies
+  - [PCL](https://github.com/PointCloudLibrary/pcl/releases/tag/pcl-1.10.1) (1.10.1)
+    - [FLANN](https://github.com/flann-lib/flann/releases/tag/1.9.1) (1.9.1)
+    - [Eigen](https://gitlab.com/libeigen/eigen/-/releases/3.3.9) (3.3.9)
 
-As of September 2018, the ATTPCROOTv2 code has been compiled with the following versions:
-- FairSoft may18, jun19p1
-- FairRoot 17.10, 18.4.0
-- boost 1.67.0,1.68.0
-- CMake 3.12.0, 3.13.0 
-- flann 1.9.1,
-- eigen 3.3.3, 
-- pcl 1.8.0,
-- hdf5 1.10.2, 1.12.0
+## Installation on FRIB cluster
 
-Operating systems tested:
-- Mac OS X 10.13 (High Sierra) & clang 10.0
-- Ubuntu 16.04.2 & 18.04
-- Debian GNU/Linux 8.11 & gcc 6.4.1
-- Centos 8 with gcc 8.1 (for FairSoft jun19p1 and FairRoot v18.4.0)
-- openSUSE Leap 15.3 (FairSoft jun19p3 and FairRoot v18.4.0)
+ROOT and FairROOT are already installed on the system. As of 1/14/2021 the IT department has decided they no longer want to maintain the installation, the the process has changed. The prequisites for installation can now bew found in the directory `/mnt/simulation/attpcroot/fair_install_18.6/`. It is recomended to use the `env_fishtank.sh` script to set the required modules and enviroment variables that used to be handled just through the fishtank module system.
+
+To install ATTPCROOT checkout the repository from github and source the proper enviroment script. This code requires an out of source build, so create a folder in the repository to build the code and cd into it. From this directory you can call CMake to configure the build, setting the CMAKE_PREFIX_PATH so cmake can find all of the prequisites. Then you can build the source. 
+
+```
+git clone https://github.com/ATTPC/ATTPCROOTv2.git
+cd ATTPCROOTv2
+source env_fishtank.sh
+mkdir build
+cd build
+cmake -DCMAKE_PREFIX_PATH=/mnt/simulations/attpcroot/fair_install_18.6/ ../
+make install -j 4 
+source config.sh
+```
+
+## Installation on other systems
+Copied below are the instructions for building and installing the prequisites on FRIB fishtank. Hopefully they will be of use installing the software on other systems:
+
+#### FairSoft
+
+Run `module purge`, `module load gnu/gcc/9.3`, `module load xerces/3.2.3`
+run `export XercesC_ROOT=/mnt/misc/sw/x86_64/Debian/10/xerces/3.2.3/`
+
+Follow instructions here https://github.com/FairRootGroup/FairSoft/blob/master/legacy/README.md, for the release apr21_patches. You will probably have to bootstrap cmake to get the correct verison.
+
+It will fail when it gets to installing root, because it can't build XROOTD (it is missing the header files from openssl, on a personal computer this could probably be fixed by installing libssl-dev). On fishtank, we are just going to disable this module (we expect all of out data to be accessed locally) and at the same time **enable the builtin_fftw3 module**.
+
+I decided to do this by modifying the cmake cache file for root, found at Build/root/CMakeCache.txt by changin the lines:
+
+1. `xrootd:BOOL=ON` to `xrootd:BOOL=OFF`
+2. `builtin_xrootd:BOOL=ON` to `builtin_xrootd:BOOL=OFF`
+3. `builtin_fftw3:BOOL=OFF` to `builtin_fftw3:BOOL=ON`
+4. `fftw3:BOOL=OFF` to `fftw3:BOOL=ON`
 
 
-If you are working in a server where the environment might change often, consider using CMake provided in FairSoft to make sure everything is compiled with the same versions.
+#### FairRoot 18.6.5
+
+Modified directions from https://github.com/FairRootGroup/FairRoot
+
+1. `export SIMPATH=FairSoftInstallDirectory`
+2. Clone the FairRoot repository `git clone -b v18.6_patches https://github.com/FairRootGroup/FairRoot.git`
+3. Create the build directory `mkdir /mnt/analysis/e12014/fair_install/FairRoot/`
+4. Run cmake in the build directory `cmake -DCMAKE_INSTALL_PREFIX=/mnt/simulations/attpcroot/fair_install_18.6/FairRoot /mnt/simulations/attpcroot/fair_install_18.6/src/FairRoot/`
+5. Build and install the code in the build directory `make` `make install`
+
+#### HDF5 1.10.4
+
+1. Grab source code `wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.4/src/hdf5-1.10.4.tar.gz`
+2. Untar source `tar -xvf hdf5-1.10.4.tar.gz`
+3. Make build directory `mkdir /mnt/analysis/e12014/fair_install/hdf5`
+4. Run cmake `cmake -DCMAKE_INSTALL_PREFIX=/mnt/simulations/attpcroot/fair_install_18.6/hdf5 /mnt/simulations/attpcroot/fair_install_18.6/src/hdf5-1.10.4`
+5. Make and install `make && make install`
+
+#### FLANN 1.9.1 (Required for PCL)
+
+1. Grab the source `wget https://github.com/flann-lib/flann/archive/refs/tags/1.9.1.tar.gz`
+2. Unpack the source `tar -xzf 1.9.1.tar.gz`
+3. Create a build directory `mkdir /mnt/analysis/e12014/fair_install/flann/`
+4. Modify flann per issue [#369](https://github.com/flann-lib/flann/issues/369) to build with newer versions of cmake:
+```
+touch src/cpp/empty.cpp
+sed -e '/add_library(flann_cpp SHARED/ s/""/empty.cpp/' \
+-e '/add_library(flann SHARED/ s/""/empty.cpp/' \
+-i src/cpp/CMakeLists.txt
+```
+5. In the build directory, run cmake `cmake -DCMAKE_INSTALL_PREFIX=/mnt/simulations/attpcroot/fair_install_18.6/flann /mnt/simulations/attpcroot/fair_install_18.6/src/flann`
+6. `make && make install` (might yell about pyFlann but idc)
+
+#### Eigen3 (Required for PCL)
+1. Grab the source `wget https://gitlab.com/libeigen/eigen/-/archive/3.3.9/eigen-3.3.9.tar.gz`
+2. Untar file `tar -xzf eigen-3.3.9.tar.gz`
+3. Make build directory `mkdir /mnt/analysis/e12014/fair_install/eigen3`
+4. `cmake -DCMAKE_INSTALL_PREFIX=/mnt/simulations/attpcroot/fair_install_18.6/eigen /mnt/simulations/attpcroot/fair_install_18.6/src/eigen-3.3.9/`
+5. Install `make install`
+
+#### PCL 1.10.1 (Optional dependency)
+
+0. Make sure FLANN, and Eigen are all installed
+1. Grab the source code `https://github.com/PointCloudLibrary/pcl/archive/refs/tags/pcl-1.10.1.tar.gz`
+2. Untar source `tar -xvf pcl-1.10.1.tar.gz`
+3. Create build directory `mkdir /mnt/analysis/e12014/fair_install/pcl`
+4. In build directory, run cmake set to use the boost libraries from fairsoft
+```
+cmake -DCMAKE_INSTALL_PREFIX=/mnt/simulations/attpcroot/fair_install_18.6/pcl -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/mnt/simulations/attpcroot/fair_install_18.6/flann -DBOOST_INCLUDEDIR=/mnt/simulations/attpcroot/fair_install_18.6/FairSoft/include -DBOOST_LIBRARYDIR=/mnt/simulations/attpcroot/fair_install_18.6/FairSoft/lib/ -DBoost_NO_SYSTEM_PATHS=ON /mnt/simulations/attpcroot/fair_install_18.6/src/pcl-pcl-1.10.1/
+```
+5. Build and install the code `make` and `make install`
+
+
+#### GenFit (Optional dependency)
+
+1. Get the source `git clone https://github.com/Yassid/GenFit.git`
+2. Make build directory `mkdir /mnt/analysis/e12014/fair_install/genfit`
+3. Run cmake from build directory, making sure it can find our version of root 
+```
+cmake -DCMAKE_INSTALL_PREFIX=/mnt/simulations/attpcroot/fair_install_18.6/GenFit -DCMAKE_PREFIX_PATH=/mnt/simulations/attpcroot/fair_install_18.6/FairSoft/ -DBUILD_TESTING=OFF /mnt/simulations/attpcroot/fair_install_18.6/src/GenFit/
+```
+4. Build and install `make` and `make install`
+
+### HiRAEVT (Optional dependency)
+
+1. Get the source `git clone https://github.com/nscl-hira/HiRAEVT.git`
+2. Create build directory `mkdir /mnt/analysis/e12014/fair_install/HiRAEVT`
+3. Run cmake in build directory, disabling unpacking modules 
+```
+cmake -DCMAKE_INSTALL_PREFIX=/mnt/simulations/attpcroot/fair_install_18.6/HiRAEVT -DCMAKE_PREFIX_PATH=/mnt/simulations/attpcroot/fair_install_18.6/FairSoft/ -DBUILD_UNPACKERS=OFF /mnt/simulations/attpcroot/fair_install_18.6/src/HiRAEVT/
+```
+4. Build and install `make` and `make install`

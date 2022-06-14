@@ -1,0 +1,6 @@
+- [Online wiki](https://github.com/ATTPC/ATTPCROOTv2/wiki)
+- Doxygen documentation
+  - [Most recent release](http://attpc.github.io/ATTPCROOTv2/)
+  - [Development branch](https://anthoak13.github.io/ATTPCROOTv2/)
+- Papers and thesis
+  - [Alexander Carl's 2019 thesis](https://publications.nscl.msu.edu/thesis/%20Carls_2019_6009.pdf)

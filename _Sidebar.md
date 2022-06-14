@@ -15,12 +15,7 @@
         
 
 - Documentation
-   - [[ATDecoder]]
+   - [[Doxygen]]
    - [[Pulse shape analysis]]
    - [[Filtering pad signals]]
    - [[Viewing data]]
-   - [[ATMinimization]]
-   - [[ATRansac]]
-   - [[ATAnalysis]]
-   - [[HoughTransformation]]
-   - [[HierarchicalClustering]]

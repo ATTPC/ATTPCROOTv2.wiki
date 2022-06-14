@@ -1,3 +1,5 @@
+# This page is out of date. Please refer to the readme and FairSoft's own documentation
+
 FAIRROOT contains the base classes used by ATTPCROOT. The package is developed at GSI and allows the user to create simple detector geometries and analysis and simulation flows. First of all one needs to clone the latest FAIRROOT repository:
 
 ```bash

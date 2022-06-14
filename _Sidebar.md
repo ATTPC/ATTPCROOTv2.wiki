@@ -2,7 +2,7 @@
 
 - User Manual
    - [[Installation]]
-   - [Use GitHub](How-to-use-GitHub)
+   - [[Accessing documentation]]
    - For developers
        - [Git Workflow](Collaborative-git-workflow)
        - [Coding conventions](Coding-conventions)

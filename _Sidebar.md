@@ -6,7 +6,6 @@
    - For developers
        - [Git Workflow](Collaborative-git-workflow)
        - [Coding conventions](Coding-conventions)
-       - [Add new classes](How-to-add-new-classes)
    - [[Basic use of ATTPCROOT]]
        - [[Preparing the detector geometry]]
        - [[Unpacking the data]]

@@ -1,3 +1,5 @@
+# This page is out of date. Please refer to the readme for up to date information
+
 We are introducing support for the Point Clouds Library (PCL - http://pointclouds.org/) in ATTPCROOTv2. Several additional packages will be needed in order to compile and run this new version. The ATTPCROOTv2 folder contains a 
 script folder which can be used to download and build each package from the source. 
 

@@ -1,7 +1,7 @@
 [[Home]]
 
 - User Manual
-   - [[Installation |How-to-install-packages]]
+   - [[Installation]]
    - [Use GitHub](How-to-use-GitHub)
    - For developers
        - [Git Workflow](Collaborative-git-workflow)

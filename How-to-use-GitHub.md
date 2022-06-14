@@ -1,0 +1,3 @@
+GitHub actually has some great documentation on how to use both [git](https://docs.github.com/en/get-started/using-git/about-git) and [GitHub](https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account) that is better and more up to date than anything we could maintain.
+
+For specifics on our development workflow, including how to setup your repository please see the [[Collaborative git workflow]] page.

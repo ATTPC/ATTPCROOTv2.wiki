@@ -1,16 +1,12 @@
 [[Home]]
 
 - User Manual
+   - [[Installation |How-to-install-packages]]
    - [Use GitHub](How-to-use-GitHub)
-   - [[For developers]]
+   - For developers
        - [Coding conventions](Coding-conventions)
        - [Add new classes](How-to-add-new-classes)
-       - [Git Workflow](Collaborative-git-workflow)
-   - [[Install packages|How-to-install-packages]]
-       1. [[FairSoft]]
-       2. [[FairRoot]]
-       3. [[Additional libraries]]
-       4. [[ATTPCROOT]]
+       - [Git Workflow](Collaborative-git-workflow)   
    - [[Basic use of ATTPCROOT]]
        - [[Preparing the detector geometry]]
        - [[Unpacking the data]]

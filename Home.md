@@ -1,3 +1,3 @@
 Welcome to the ATTPCROOTv2 wiki. This contains the latest version of the ATTPCROOT framework for simulation and analysis of active target detectors including the AT-TPC (Active Target Time Projection Chamber) and the p-ATTPC (Prototype) detectors. The detector is based at the NSCL but experiments are performed at other facilities as well (Notre Dame, TRIUMF, Argonne...).
 
-The framework allows the end user to unpack and analyze the data, as well as perform realistic simulations based on a Virtual Monte Carlo (VMC) package. The framework needs external libraries which are detailed on the [[Installation]] page.
+The framework allows the end user to unpack and analyze the data, as well as perform realistic simulations based on a Virtual Monte Carlo (VMC) package.

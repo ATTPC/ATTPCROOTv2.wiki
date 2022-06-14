@@ -1,6 +1,13 @@
-- [Online wiki](https://github.com/ATTPC/ATTPCROOTv2/wiki)(you are here)
+- [Online wiki](https://github.com/ATTPC/ATTPCROOTv2/wiki) (you are here)
 - Doxygen documentation
   - [Most recent release](http://attpc.github.io/ATTPCROOTv2/)
   - [Development branch](https://anthoak13.github.io/ATTPCROOTv2/)
-- Papers and thesis
-  - [Alexander Carl's 2019 thesis](https://publications.nscl.msu.edu/thesis/%20Carls_2019_6009.pdf)
+- Papers and thesis 
+  - ATTPCROOT focused
+    - [Alexander Carl's 2019 thesis](https://publications.nscl.msu.edu/thesis/%20Carls_2019_6009.pdf)
+  - Detector focused
+    - [AT-TPC Talk](https://ribf.riken.jp/ARIS2014/slide/files/Jun2/Par2B06Bazin-final.pdf) (D. Bazin 2014)
+    - [AT-TPC Commissioning](https://www.sciencedirect.com/science/article/pii/S0168900217309683)
+  - Implemented algorithms (an incomplete list)
+    - [Sample consensus methods](https://arxiv.org/abs/2011.07138)
+    - [TripClust](https://www.ipol.im/pub/art/2019/234/)

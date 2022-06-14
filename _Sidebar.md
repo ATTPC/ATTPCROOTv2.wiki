@@ -4,8 +4,9 @@
    - [[Installation]]
    - [[Accessing documentation]]
    - For developers
-       - [Git Workflow](Collaborative-git-workflow)
-       - [Coding conventions](Coding-conventions)
+       - [[Git Workflow|Collaborative-git-workflow]]
+       - [[Coding conventions]]
+       - [[Writing Doxygen documentation]]
    - [[Basic use of ATTPCROOT]]
        - [[Preparing the detector geometry]]
        - [[Unpacking the data]]

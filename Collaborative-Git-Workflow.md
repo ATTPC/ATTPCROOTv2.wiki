@@ -31,7 +31,8 @@ This guide is split into three main sections. First is an overview of the workfl
 	- [Prepare a Release Candidate](#user-content-prepare-a-release-candidate)
 	- [Hot Fixes](#user-content-hot-fixes)
 - [Tips and HOWTOs](#user-content-tips-and-howtos)
-	- [How to recover after upstream branch was rebased](#user-content-how-to-recover-after-upstream-branch-was-rebased)
+  - [How to recover after upstream branch was rebased](#user-content-how-to-recover-after-upstream-branch-was-rebased)
+  - [How to move commits after you've pushed them to the wrong branch](#user-content-how-to-move-commits-after-you've-pushed-them-to-the-wrong-branch)
 
 # The workflow
 ![Workflow described in this document](https://github.com/AnarManafov/GitWorkflow/blob/master/GitWorkflow_fig1.png)
@@ -361,3 +362,50 @@ If you don't have a local, unchanged version of the DEV branch, then you can eve
 
 
 [HERE find more on this](http://git-scm.com/book/en/Git-Branching-Rebasing)
+
+## How to move commits after you've pushed them to the wrong branch
+
+This is a speculative guide for moving commits to a feature branch after you've started development on one of the public branches (where stuff should only end up through a pull request). In this example, let's assume there are a number of commits both normal and merge on your fork of the repository. This process will violate the golden rule of collaborative git work, as we will have to rewrite history on the public branch develop has taken place on to return to the same state as the main repository.
+
+If you have a large number of commits, I would recommend you start by squashing them down into a more manageable number of commits, this would happen anyway before a merge upstream. To squash commits we will use an interactive rebase. To start, make sure you're on the branch you want to move commits from, for this section I'm going to assume the work was don on the branch `develop`:
+```
+git fetch origin
+git checkout develop
+```
+
+Before we do anything, we will create a backup of the current status of the branch we will be pulling commits from and resetting, just in case we break something horribly, and return to the branch we plan on working from.
+```
+git checkout -b develop-backup 
+git push -u origin develop-backup
+git checkout develop
+```
+Now we will squash the commits. To start this process we need to find the hash of the oldest commit we want to work on. You can do that using `git log` and grabbing the hash, or from GitHub in the commit list. If you know the number of commits in history you want to re-write/squash you can also use in place of the hash `HEAD~5` where the number `5` is replaced with the number of commits you want to go back from your most recent commit on the branch.
+
+```
+git rebase -i hash
+```
+
+This will open a text editor that has a list with each commit on its own line, and each line starts with the word `pick`. To squash a commit, we need to change the work `pick` to `squash`. This will combine the commit with the one immediately above it and add the squashed commit message to the previous commit message. Usually we will also want to rewrite the commit message of the fully squashed commit. For example the text editor might initially look like:
+```
+pick f4af10d48 Add missing function implementations. (#123)
+pick 3613f45db Update simulated electronic response. (#125)
+pick d533d8f24 Fix nullptr exception when map is not set in viewer (#127)
+pick e34db6ac3 Add missing functions/enums to linkdefs (#128)
+```
+
+And if we want to squash the last three commits into one, we would do:
+```
+pick f4af10d48 Add missing function implementations. (#123)
+reword 3613f45db Update simulated electronic response. (#125)
+squash d533d8f24 Fix nullptr exception when map is not set in viewer (#127)
+squash e34db6ac3 Add missing functions/enums to linkdefs (#128)
+```
+
+Now that we have a cleaner git history will less commits, it is time to move them to a feature branch. To do this, we will use `cherry-pick`. First, let's get the list of commits we need to move. Using `git log` grab and save somewhere the hash of every commit you want to move.
+
+Now, we will need to [create a feature branch](#create-a-feature-branch) to apply these commits to. After following the instructions for creating a feature branch, we should have that branch checked out already.
+
+Now, starting with the oldest commit, we will one-by-one `cherry-pick` the commits to move.
+```
+git cherry-pick hash1
+```

@@ -4,14 +4,14 @@ The pulse shape analysis (PSA) task is responsible for taking the traces in an `
 The behavior of the PSA task is defined by an instance of a class that extends the interface `AtPSA`. This interface requires the virtual function `Analyze(AtRawEvent *input, AtEvent *output)` to be defined. 
 
 ### Using AtPSAtask
-First an instance of interface `AtPSA` must be created, and any relevant parameters set. Then it has to be passed to the task. Any task-level parameters should be set and the task added to the run.
+First a unique pointer of any time inheriting the interface `AtPSA` must be created, and any relevant parameters set. Then it has to be passed to the task. Any task-level parameters should be set and the task added to the run.
 
-For example to use PSA Simple2 and filtered data:
+For example to use a max finding PSA and filtered data:
 ```
-AtPSASimple2 *psa = new AtPSASimple2(); //Create an instance of the desired PSA method
-psa->SetMaxFinder(); //Set any relevant parameters
+auto psa = std::make_unique<AtPSAMax>(); //Create an instance of the desired PSA method
+psa->SetThreshold(45); //Set any relevant parameters
 
-AtPSAtask *psaTask = new AtPSAtask(psa); //Create the PSA task
+AtPSAtask *psaTask = new AtPSAtask(std::move(psa)); //Create the PSA task
 psaTask->SetPersistence(true); //Set any task-level parameters
 psaTask->SetInputBranch("AtRawEventFiltered");
 

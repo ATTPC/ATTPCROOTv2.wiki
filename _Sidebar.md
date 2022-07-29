@@ -8,6 +8,7 @@
      - [[Writing Doxygen documentation]]
  - [[Basic use of ATTPCROOT]]
      - [[Preparing the detector geometry]]
+     - [[Parameter files]]
      - [[Simulating data]]
      - [[Unpacking data]]
      - [[Filtering raw pad signals]]

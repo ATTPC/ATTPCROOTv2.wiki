@@ -49,24 +49,38 @@ cmake -DCMAKE_PREFIX_PATH=/mnt/simulations/attpcroot/fair_install_18.6/ -DCMAKE_
 make install -j 4
 ```
 ## Installation on other systems
-Copied below are the instructions for building and installing the prequisites on FRIB fishtank. Hopefully they will be of use installing the software on other systems:
+Copied below are the instructions for building and installing the perquisites on FRIB fishtank. Hopefully they will be of use installing the software on other systems:
 
 #### FairSoft
 
-Run `module purge`, `module load gnu/gcc/9.3`, `module load xerces/3.2.3`
-run `export XercesC_ROOT=/mnt/misc/sw/x86_64/Debian/10/xerces/3.2.3/`
+We will be following a modified version of the FairSoft installation directions [here](https://github.com/FairRootGroup/FairSoft/blob/master/legacy/README.md).
 
-Follow instructions here https://github.com/FairRootGroup/FairSoft/blob/master/legacy/README.md, for the release apr21_patches. You will probably have to bootstrap cmake to get the correct verison.
+Step 1 is to install the dependencies. FairSoft provides macros for those with sudo privileges. On fishtank without root access you must do:
+```
+module purge
+module load gnu/gcc/9.3
+module load xerces/3.2.3
+export XercesC_ROOT=/mnt/misc/sw/x86_64/Debian/10/xerces/3.2.3/
+```
+Follow the directions in step 2 to clone FairSoft for the release apr21_patches. Something like:
+```
+git clone -b apr21_patches https://github.com/FairRootGroup/FairSoft
+```
 
-It will fail when it gets to installing root, because it can't build XROOTD (it is missing the header files from openssl, on a personal computer this could probably be fixed by installing libssl-dev). On fishtank, we are just going to disable this module (we expect all of out data to be accessed locally) and at the same time **enable the builtin_fftw3 module**.
+Before configuring the installation in step 3 you will probably have to bootstrap cmake to get the correct version. You will also want to set the installation path by editing the file FairSoftConfig.cmake. 
 
-I decided to do this by modifying the cmake cache file for root, found at Build/root/CMakeCache.txt by changin the lines:
+After configuring FairSoft but before building we are going to make some tweaks to the root configuration. We are going to enable fftw3. In the file `<buildDir>/Stamp/root/root-configure-RelWithDebInfo.cmake` edit the line that sets the command, adding the following option `-Dbuiltin_fftw3=ON;`. You may also want to disable XRootD by changing the parameter `-Dxrootd=ON` to `-Dxrootd=OFF`.
+
+Now we can execute the build step (step 4 in the FairSoft documentation).
+
+If it fails when it gets to installing root, because it can't build XROOTD or some other component, you can enable/disbale components by editing both the `CMakeCache.txt` for root and the `root-configure-RelWithDebInfo.cmake`. For example to disable xrootd and enable fftw3 if it wasn't done before, we would modify cmake cache file for root, found at Build/root/CMakeCache.txt by changing the lines:
 
 1. `xrootd:BOOL=ON` to `xrootd:BOOL=OFF`
 2. `builtin_xrootd:BOOL=ON` to `builtin_xrootd:BOOL=OFF`
 3. `builtin_fftw3:BOOL=OFF` to `builtin_fftw3:BOOL=ON`
 4. `fftw3:BOOL=OFF` to `fftw3:BOOL=ON`
 
+As well as make the changes to the configure script specified above in-between steps 3 and 4.
 
 #### FairRoot 18.6.5
 

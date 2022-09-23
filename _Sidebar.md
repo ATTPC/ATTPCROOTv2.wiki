@@ -16,6 +16,6 @@
      - [[Pattern recognition]]
      - [[Track fitting]]
      - [[Viewing data]]
-     - [[Stand alone programs]]
+     - [[Linking against ATTPCROOT]]
  
    

@@ -1,4 +1,4 @@
-A perquisite to simulating data is having a detector geometry to use, see [[Preparing the detector geometry]].
+A perquisite to simulating data is having a detector geometry to use, see [[Preparing the detector geometry]] and a proper parameter file for the simulation, see [[Parameter files]].
 
 ### Generating physics
 

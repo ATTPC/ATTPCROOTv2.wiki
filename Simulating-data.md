@@ -1,3 +1,5 @@
+A perquisite to simulating data is having a detector geometry to use, see [[Preparing the detector geometry]].
+
 ### Generating physics
 
 Each "event" is split into two phases, the beam phase and the reaction phase. Internally these are different events. What that means is that events 0 and 1 in the code constitute a full, physical beam induced event. Likewise events 2 and 3 are the next beam induced event, etc.

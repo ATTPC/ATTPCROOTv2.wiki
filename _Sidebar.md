@@ -6,6 +6,7 @@
      - [[Git Workflow|Collaborative-git-workflow]]
      - [[Coding conventions]]
      - [[Writing Doxygen documentation]]
+     - [[Running tests]]
  - [[Basic use of ATTPCROOT]]
      - [[Preparing the detector geometry]]
      - [[Parameter files]]

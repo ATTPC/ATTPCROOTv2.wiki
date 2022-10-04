@@ -200,6 +200,18 @@ As often as possible sync your feature branch with the central dev.
     $VMCWORKDIR/scripts/formatAll.sh
     ~~~~~~~~~~~~~~~~~~~~~
 
+1. Run the static analyzers on the code, and fix any problems introduced. This will be done at the PR stage, and will shorten the time to get the PR approved.
+
+    Configure CMake to run the analyzers it has found, and then rebuild the code. From the build folder run:
+    ```
+    cmake .. -DRUN_STATIC_ANALYSIS=OFF -DPROJECT_lwyu_DISABLE=ON
+    cmake --build . -j 8 --clean-first
+    ```
+
+    Because of ROOT's code generation there will be a bunch of false positives in any of the dictionary classes `G__At*.cxx`. There is also a bug in IWYU where it likes to suggest the inclusion of a private header (`#include <ext/alloc_traits.h>  // for __alloc_traits<>::value_type `) which should be ignored.
+
+    If there is an error flagged in your code that is not actually an error (this happens with ROOT and their handling of pointers/memory sometimes) then use comment pragmas to disable the linters. Documentation for those is availible [here for iwyu](
+https://github.com/include-what-you-use/include-what-you-use/blob/master/docs/IWYUPragmas.md) and [here for clang-tidy](https://clang.llvm.org/extra/clang-tidy/index.html#suppressing-undesired-diagnostics)
 1. Squash all of your commits. Once your code is perfect, clean up its history.
 
     ~~~~~~~~~~~~~~~~~~~~~    

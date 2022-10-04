@@ -208,7 +208,7 @@ As often as possible sync your feature branch with the central dev.
     cmake --build . -j 8 --clean-first
     ```
 
-    Because of ROOT's code generation there will be a bunch of false positives in any of the dictionary classes `G__At*.cxx`. There is also a bug in IWYU where it likes to suggest the inclusion of a private header (`#include <ext/alloc_traits.h>  // for __alloc_traits<>::value_type `) which should be ignored.
+    Because of ROOT's code generation there will be a bunch of false positives in any of the dictionary classes `G__At*.cxx`. There is also a bug in IWYU where it likes to suggest the inclusion of a private header (`#include <ext/alloc_traits.h>  // for __alloc_traits<>::value_type `) which should be ignored. Instead add this line to the offending file `// IWYU pragma: no_include <ext/alloc_traits.h>`
 
     If there is an error flagged in your code that is not actually an error (this happens with ROOT and their handling of pointers/memory sometimes) then use comment pragmas to disable the linters. Documentation for those is availible [here for iwyu](
 https://github.com/include-what-you-use/include-what-you-use/blob/master/docs/IWYUPragmas.md) and [here for clang-tidy](https://clang.llvm.org/extra/clang-tidy/index.html#suppressing-undesired-diagnostics)

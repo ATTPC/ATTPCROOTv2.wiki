@@ -19,7 +19,7 @@ rtdb->getContainer("AtDigiPar");
 # Description of parameters
 ################################################################################
 [AtDigiPar]
-EField:Double_t               7000   # Longitudinal E-Field [V/m]
+EField:Double_t               70000   # Longitudinal E-Field [V/m]
 BField:Double_t                0.0   # Longitudinal B-Field [T]
 TBEntrance:Int_t               455   # Beam position at detector entrance in TB
 ZPadPlane:Double_t          1000.0   # Position of the micromegas pad plane w.r.t the entrance [mm]

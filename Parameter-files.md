@@ -27,8 +27,6 @@ EIonize:Double_t             42.70   # Ionization energy of gas (w-value) [eV]
 Fano:Double_t                 0.24   # Fano factor of the gas
 CoefL:Double_t              0.0055   # Longitudinal coefficient of diffusion [cm^2/us]
 CoefT:Double_t              0.0038   # Transverse coefficient of diffusion [cm^2/us]
-GasPressure:Double_t           800   # Gas pressure [torr]
-Density:Double_t             0.175   # Gas density [kg/m3 or mg/cm3]
 DriftVelocity:Double_t        0.82   # [cm/us]
 Gain:Double_t                 1000   # Average gain of micromegas
 SamplingRate:Int_t             3.125 # [MHz]

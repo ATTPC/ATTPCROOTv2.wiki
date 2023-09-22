@@ -49,6 +49,38 @@ cmake -DCMAKE_PREFIX_PATH=/mnt/simulations/attpcroot/fair_install_18.6/ -DCMAKE_
 make install -j 4
 ```
 ## Installation on other systems
+Here are the instructions for a minimally working build on Ubuntu 22.04 LTS. WIP
+
+### Prerequisites
+Create a directory where all of the dependencies will be installed. We will use `~/fair_install`. Install cmake.
+```
+mkdir ~/fair_install
+sudo apt install cmake
+```
+### FairSoft
+Clone the FairSoft repository and run the setup Ubuntu script. 
+```
+cd ~/fair_install
+git clone -b nov22_patches https://github.com/FairRootGroup/FairSoft
+cd FairSoft
+sudo ./legacy/setup-ubuntu.sh
+mkdir build
+```
+
+If desired modify the install directory. In this case we will modify the install directory as followed in the FairSoftConfig.cmake:
+```
+set(CMAKE_INSTALL_PREFIX "~/fair_install/FairSoftInstall" CACHE PATH "Install prefix" FORCE)
+``` 
+You can also change the installation directory on the command line when configuring cmake by setting the `DCMAKE_INSTALLATION_PREFIX` variable. 
+
+Then configure CMake and build.
+
+```
+cmake -S ./ -B ./build/ -C ./FairSoftConfig.cmake
+cmake --build ./build/ -j 8
+```
+
+## Installation on other systems
 Copied below are the instructions for building and installing the perquisites on FRIB fishtank. Hopefully they will be of use installing the software on other systems:
 
 #### FairSoft

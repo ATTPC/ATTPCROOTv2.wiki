@@ -55,7 +55,7 @@ Here are the instructions for a minimally working build on Ubuntu 22.04 LTS. WIP
 Create a directory where all of the dependencies will be installed. We will use `~/fair_install`. Install cmake.
 ```
 mkdir ~/fair_install
-sudo apt install cmake
+sudo apt install cmake libhdf5-dev
 ```
 ### FairSoft
 Clone the FairSoft repository and run the setup Ubuntu script. 

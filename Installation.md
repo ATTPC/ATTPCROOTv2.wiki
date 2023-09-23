@@ -73,17 +73,32 @@ set(CMAKE_INSTALL_PREFIX "~/fair_install/FairSoftInstall" CACHE PATH "Install pr
 ``` 
 You can also change the installation directory on the command line when configuring cmake by setting the `DCMAKE_INSTALLATION_PREFIX` variable. 
 
-Then configure CMake and build.
+Then configure CMake, build, and export the required environment variable `SIMPATH`.
 
 ```
 cmake -S ./ -B ./build/ -C ./FairSoftConfig.cmake
 cmake --build ./build/ -j 8
+export SIMPATH=~/fair_install/FairSoftInstall
 ```
+
+### FairRoot
+
+```
+cd ~/fair_install
+git clone -b dev https://github.com/FairRootGroup/FairRoot.git
+cd FairRoot
+mkdir build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=~/fair_install/FairRootInstall -DBUILD_EXAMPLES=OFF ..
+make -j 8
+make install
+```
+
 
 ## Installation on other systems
 Copied below are the instructions for building and installing the perquisites on FRIB fishtank. Hopefully they will be of use installing the software on other systems:
 
-#### FairSoft
+### FairSoft
 
 We will be following a modified version of the FairSoft installation directions [here](https://github.com/FairRootGroup/FairSoft/blob/master/legacy/README.md).
 

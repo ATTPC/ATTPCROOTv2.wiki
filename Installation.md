@@ -93,9 +93,24 @@ cmake -DCMAKE_INSTALL_PREFIX=~/fair_install/FairRootInstall -DBUILD_EXAMPLES=OFF
 make -j 8
 make install
 ```
+### HDF5
+```
+cd ~/fair_install
+wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.4/src/hdf5-1.10.4.tar.gz
+tar -xvf hdf5-1.10.4.tar.gz
+mkdir hdf5-1.10.4/build
+cd hdf5-1.10.4/build
+cmake -DCMAKE_INSTALL_PREFIX=~/fair_install/hdf5 ..
+make -j8 && make install
+```
 
+To then let cmake find the right version of HDF5, in the ATTPCROOT  build folder run
+```
+cmake -DCMAKE_PREFIX_PATH=~/fair_install ..
+```
+where the file path should be the parent folder containing the hdf5 install folder.
 
-## Installation on other systems
+## Installation on other systems (deprecated)
 Copied below are the instructions for building and installing the perquisites on FRIB fishtank. Hopefully they will be of use installing the software on other systems:
 
 ### FairSoft

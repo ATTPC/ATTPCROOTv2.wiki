@@ -89,7 +89,7 @@ git clone -b dev https://github.com/FairRootGroup/FairRoot.git
 cd FairRoot
 mkdir build
 cd build
-cmake -DCMAKE_INSTALL_PREFIX=~/fair_install/FairRootInstall -DBUILD_EXAMPLES=OFF ..
+cmake -DCMAKE_INSTALL_PREFIX=~/fair_install/FairRoot/install -DBUILD_EXAMPLES=OFF ..
 make -j 8
 make install
 ```

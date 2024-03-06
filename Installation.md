@@ -69,7 +69,7 @@ mkdir build
 
 If desired modify the install directory. In this case we will modify the install directory as followed in the FairSoftConfig.cmake:
 ```
-set(CMAKE_INSTALL_PREFIX "~/fair_install/FairSoftInstall" CACHE PATH "Install prefix" FORCE)
+set(CMAKE_INSTALL_PREFIX "~/fair_install/FairSoft/install" CACHE PATH "Install prefix" FORCE)
 ``` 
 You can also change the installation directory on the command line when configuring cmake by setting the `DCMAKE_INSTALL_PREFIX` variable. 
 
@@ -78,7 +78,7 @@ Then configure CMake, build, and export the required environment variable `SIMPA
 ```
 cmake -S ./ -B ./build/ -C ./FairSoftConfig.cmake
 cmake --build ./build/ -j 8
-export SIMPATH=~/fair_install/FairSoftInstall
+export SIMPATH=~/fair_install/FairSoft/install
 ```
 
 ### FairRoot

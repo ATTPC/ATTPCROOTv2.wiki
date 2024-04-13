@@ -5,6 +5,7 @@
  - For developers
      - [[Git Workflow|Collaborative-git-workflow]]
      - [[Coding conventions]]
+     - [[Developing with VS Code|vs-code]]
      - [[Writing Doxygen documentation]]
      - [[Running tests]]
  - [[Basic use of ATTPCROOT]]

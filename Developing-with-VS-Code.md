@@ -18,3 +18,8 @@ Here are the list of extensions required to use VS Code for developing ATTPCROOT
  - Remote - SSH (required)
  - WSL (if your source code is local in a WSL2 instance)
  
+## Configure VS Code
+There are a few steps. I am assuming you have cloned and setup your fork of the repository on the remote computer already. For this document, I will assume your repository lives in the folder `~/ATTPCROOTv2`.
+
+ 1. Setup SSH Config files for access to remote server. 
+

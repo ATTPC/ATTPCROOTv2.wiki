@@ -2,9 +2,19 @@ This is WIP document. I figured since I need to get everything setup on a new co
 
 The general idea for this document is the following: VS-Code running on a local machine with the software/data located on a remote machine (either WSL2 on the same physical machine or a remote cluster).
 
+This document was written with the assistance of GitHub Copilot chat. It was quite helpful in figuring out where to locate everything in the VS Code interface and how to configure VS Code project files.
+
 ## Install VS Code
 Download and install [VS Code](https://code.visualstudio.com/). 
 
 This is a fairly straightforward step. VS code is a text editor that integrates git and extensions that make it essentially a full blown IDE. For our purposes, the most useful part is VS Code can run on your local computer while editing and building source code on a remote computer through an SSH tunnel (see [Remote Development](https://code.visualstudio.com/docs/remote/remote-overview)). 
 
-## Install required/recommended packages
+## Install required/recommended extensions
+
+Here are the list of extensions required to use VS Code for developing ATTPCROOT. Go to the `Extensions` tab (or press `shift+ctrl+X`) and search for the following extensions.
+
+ - C/C++ Extension Pack (required)
+ - GitHub Copilot (recommended, free for students and educators)
+ - Remote - SSH (required)
+ - WSL (if your source code is local in a WSL2 instance)
+ 

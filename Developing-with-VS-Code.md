@@ -131,7 +131,7 @@ To interact with the code beyond building it, you'll need X11 forwarding.
     ForwardX11 yes
     ForwardX11Trusted yes
     ```
-S
+
 
 4. **Verify it's working**
 

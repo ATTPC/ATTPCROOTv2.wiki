@@ -1,5 +1,3 @@
-This is WIP document. I figured since I need to get everything setup on a new computer/cluster it was worth trying to finally make the switch to VS Code from a homebrew emacs setup. I think VS Code has reached the point that it is at feature parity and it seems to be what most people are defaulting to these days. 
-
 The general idea for this document is the following: VS-Code running on a local machine with the software/data located on a remote machine (either WSL2 on the same physical machine or a remote cluster).
 
 This document was written with the assistance of GitHub Copilot chat. It was quite helpful in figuring out where to locate everything in the VS Code interface and how to configure VS Code project files.
@@ -42,7 +40,7 @@ There are a few steps. I am assuming you have cloned and setup your fork of the 
 1. **Connect to the Remote Host**
 
     Open the command palette (`Ctrl+Shift+P`), then select `Remote-SSH: Connect to Host...`. Your newly added `host_name` should appear in the list. Select it to open a new VSCode window connected to the remote host. The colored bar at the bottom left of the VSCode window indicates the current host, displaying `SSH:host_name`.
-    
+
 2. **Access the Terminal**
    
     Use the SSH connection to spawn terminals on the remote host. Open a terminal with `` Ctrl+Shift+` `` or select `Terminal: Create New Terminal` from the command palette (`Ctrl+Shift+P`). You can open multiple terminals, name them, and switch between them.
@@ -105,3 +103,38 @@ There are a few steps. I am assuming you have cloned and setup your fork of the 
    "args": ["-c", "source ${workspaceFolder}/env_fishtank.sh; exec bash"]
    ```
 
+### X11 Forwarding and VSCode
+
+To interact with the code beyond building it, you'll need X11 forwarding. 
+
+1. **Install an X11 Server**
+
+    Choose an X11 server that suits your needs. Some options include [VcXsrv](https://github.com/marchaesen/vcxsrv/releases) or [XMing](http://www.straightrunning.com/XmingNotes/). After installation, ensure the server is running.
+
+    Consider adding the X11 server to your startup programs. This way, it launches automatically each time you restart your computer, and you won't need to remember to start it before SSH-ing.
+
+2. **Set the Display Variable**
+
+    Configure VSCode to always set the DISPLAY environment variable. Open your user `settings.json` by going to the command palette (`Ctrl+Shift+P`) and select `Preferences: Open User Settings (JSON)`. Add the following:
+
+    ```json
+    "terminal.integrated.env.windows": {
+        "DISPLAY": "localhost:0.0"
+    }
+    ```
+
+3. **Configure SSH for X11 Forwarding**
+
+    In your SSH config file (`~/.ssh/config`), ensure the following lines are present for the host you're connecting to:
+
+    ```bash
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    ```
+S
+
+4. **Verify it's working**
+
+     1. Restart VSCode to make sure your changes took effect
+     2. Use VSCode's Remote-SSH extension to connect to the remote host.
+     3. Once connected, open a terminal in VSCode ``(Ctrl+Shift+`)`` and run `xclock`. You should see a clock pop up.    

@@ -1,26 +1,39 @@
-- [Coding conventions](#root-coding-conventions)
-  - [Naming conventions](#naming-conventions) 
-  - [Header files](#header-files)
-  - [Object Ownership](#object-ownership)  
-  - [Adding a class](#adding-a-class)
-    - [Adding a class with IO](#adding-a-class-with-io)
-    - [Adding a task](#adding-a-task)
-  - [Adding a library](#adding-a-library)
-  - [Formatting code for PRs](#formatting-code-for-pull-requests)
+In general, we have adopted many of the same standards as the [ROOT project](https://root.cern/contribute/coding_conventions/) along with some conventions from the [C++ Core Guidlines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource).
 
-# ROOT coding conventions
+- [Naming conventions](#naming-conventions) 
+- [Header files](#header-files)
+- [Object Ownership](#object-ownership)  
+- [Adding a class](#adding-a-class)
+  - [Adding a class with IO](#adding-a-class-with-io)
+  - [Adding a task](#adding-a-task)
+- [Adding a library](#adding-a-library)
+- [Formatting code for PRs](#formatting-code-for-pull-requests)
 
-Pull requests submitted should have the code formatted in the [ROOT style](https://root.cern/contribute/coding_conventions/). Other coventions are adapted from the [C++ Core Guidlines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource). Some important parts of this style, along with some additions for ATTPCROOT, are highlighted below:
+
 
 ## Naming conventions
 
-Each folder in the root directory names `AtName` will build into a shared object with the name `libAtName` as defined by a `CMakelists.txt` file in each folder. Other folders, (eg macro, icon, parameters, etc.), are not built and do not contain a CMakeLists.txt folder. In order for the new library to be built, it must be added as a subdirectory to the global CMakeList.txt in the root directory. Classes should have the prefix "At", followed by a descriptive name in camel case. Following the ROOT naming conventions, new classes should avoid back-to-back capital letter. For example the method name for getting the x-axis from a ROOT histogram is `GetXaxis`, not `GetXAxis`.
+### Library names
+Each folder in the root directory names `AtName` will build into a shared object with the name `libAtName` as defined by a `CMakelists.txt` file in each folder. Other folders, (eg macro, icon, parameters, etc.), are not built and do not contain a CMakeLists.txt folder. In order for the new library to be built, it must be added as a subdirectory to the global CMakeList.txt in the root directory. 
 
-All data members of a class should be private or protected and begin with the letter `f`, followed by a capital letter. Boolean flags should begin with the letter `k`. All member functions should begin with a capital letter. 
+### Class, namespace, and method names
+Classes that do not live in a namespace should have the prefix "At", followed by a descriptive name in camel case. For example, the class `AtBaseEvent` lives in the `AtData` library with source and header files `AtData/AtBaseEvent.cxx` and `AtData/AtBaseEvent.h`, respectively. 
+
+Following the ROOT naming conventions, new classes and methods should avoid back-to-back capital letter. For example the method name for getting the x-axis from a ROOT histogram is `GetXaxis`, not `GetXAxis`.
+
+All data members of a class should be private or protected and begin with the letter `f`, followed by a capital letter. Boolean flags should begin with the letter `k`. The exception to this is if the class is a glorified struct where there is no data verification happening and setters/getters add no behavior just unnecessary code. All member functions should begin with a capital letter. 
 
 All source files should have the extension `.cxx` and all headers should have the extension `.h`.
 
-Namespaces do not follow any particular naming convention except the should start with a capital letter and are camel case.
+Namespaces do not follow any particular naming convention except the should start with a capital letter and are camel case. 
+
+### Test names
+
+Tests should live alongside the code they are testing to simplify navigating back and forth between production code and test code. 
+
+Tests should be named `UnitNameTest.cxx`. For example the `AtBaseEvent` (with associated files `AtData/AtBaseEvent.h` and `AtData/AtBaseEvent.cxx`) tests would be located in `AtData/AtBaseEventTest.cxx`. Appending the suffix `Test` keeps the tests close to the code when the files are listed alphabetically.
+
+Any fakes should be named `FakeClassFaked.cxx`. By appending the prefix `Fake` we keep all fakes close together in the file explorer.
 
 ## Header files
 

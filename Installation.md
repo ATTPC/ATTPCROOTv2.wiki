@@ -39,7 +39,7 @@ source config.sh
 cd macros/tests
 ./generateGeometry.sh
 cd AT-TPC 
-root -l run_unpack_attpcroot.C
+root -l run_unpack_attpc.C
 root -l run_eve.C
 ```
 

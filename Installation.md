@@ -7,7 +7,7 @@
 
 We maintain a docker image that packages all of ATTPCROOT's dependencies. It can be found [here](https://hub.docker.com/r/anthoak13/attpcroot-deps).
 
-Assuming you have Docker [installed](https://docs.docker.com/desktop/wsl/) (and an working X11 server running) you can quickly compile and run the code:
+Assuming you have Docker [installed](https://docs.docker.com/desktop/wsl/) (and an working [X11](https://stackoverflow.com/questions/61110603/how-to-set-up-working-x11-forwarding-on-wsl2) server running) you can quickly compile and run the code:
 
 1. Allow the docker container to access your X11 server
 ```bash

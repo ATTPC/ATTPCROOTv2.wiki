@@ -3,6 +3,46 @@
 - [Installing on NSCL/FRIB cluster](#installation-on-frib-cluster)
 - [Installing on other systems](#installation-on-other-systems)
 
+## Quickstart (with Docker)
+
+We maintain a docker image that packages all of ATTPCROOT's dependencies. It can be found [here](https://hub.docker.com/r/anthoak13/attpcroot-deps).
+
+Assuming you have Docker installed (and an working X11 server running) you can quickly compile and run the code:
+
+1. Allow the docker container to access your X11 server
+```bash
+xhost +local:docker 
+```
+2. Launch a docker container based on the image.
+```bash
+docker run -it \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  --name attpcroot anthoak13/attpcroot-deps 
+```
+- The `-e` flag sets your `DISPLAY` environment variable for X11 forwarding.
+- The `-v` flag mounts the X11 socket.
+- `--name` gives your container a human-readable name (`attpcroot` in this case)
+- `anthoak13/attpcroot-deps` is the name of the image (which will be automatically downloaded if you have not pulled it already).
+
+3. From within the image, clone and build ATTPCROOT
+```bash
+git clone https://github.com/ATTPC/ATTPCROOTv2.git
+cd ATTPCROOTv2 
+mkdir build && cd build
+cmake ..
+make -j8
+source config.sh
+```
+4. Run test scripts (from the main repository directory)
+```bash
+cd macros/tests
+./generateGeometry.sh
+cd AT-TPC 
+root -l run_unpack_attpcroot.C
+root -l run_eve.C
+```
+
 ## Dependencies
    
 The ATTPCROOT code depends on the following external packages, with tested version numbers:
@@ -49,9 +89,7 @@ make install -j 4
 ## Installation on other systems
 Here are the instructions for a minimally working build on Ubuntu 22.04 LTS. WIP
 
-### Quickstart (with Docker)
 
-We maintain a docker image that packages all of ATTPCROOT's dependencies. It can be found [here](https://hub.docker.com/r/anthoak13/attpcroot-deps)
 
 ### Prerequisites
 Create a directory where all of the dependencies will be installed. We will use `~/fair_install`. Install cmake.

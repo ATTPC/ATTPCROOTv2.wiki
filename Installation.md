@@ -4,14 +4,15 @@
 - [Installing on other systems](#installation-on-other-systems)
 
 ## Dependencies
+   
 The ATTPCROOT code depends on the following external packages, with tested version numbers:
 
 - Required dependencies
   - Compiler with support for C++14 standard (gcc 9+, <8 is not supported)
   - CMake 3.15 or higher 
   - [Xerces](https://xerces.apache.org/) (3.2.3)
-  - [FairSoft](https://github.com/FairRootGroup/FairSoft/releases/tag/apr21p2) (apr21 with ROOT fftw3 module)
-  - [FairRoot](https://github.com/FairRootGroup/FairRoot/releases/tag/v18.6.5) (18.6.5)
+  - [FairSoft](https://github.com/FairRootGroup/FairSoft/releases/tag/nov22_patches) (nov 22 patches)
+  - [FairRoot](https://github.com/FairRootGroup/FairRoot/releases/tag/v18.8) (18.8)
   - [HDF5](https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/hdf5-1.10.4/src/) (1.10.4)
   - For developers
     - [clang-format](https://clang.llvm.org/docs/ClangFormat.html) for code "cleaning"
@@ -21,10 +22,7 @@ The ATTPCROOT code depends on the following external packages, with tested versi
   - For developers
     - [IWYU](https://github.com/include-what-you-use/include-what-you-use) for static analysis
     - [clang-tidy](https://clang.llvm.org/extra/clang-tidy/) for code "linking"
-- Deprecated dependencies
-  - [PCL](https://github.com/PointCloudLibrary/pcl/releases/tag/pcl-1.10.1) (1.10.1)
-    - [FLANN](https://github.com/flann-lib/flann/releases/tag/1.9.1) (1.9.1)
-    - [Eigen](https://gitlab.com/libeigen/eigen/-/releases/3.3.9) (3.3.9)
+
 
 ## Installation on FRIB cluster
 
@@ -50,6 +48,10 @@ make install -j 4
 ```
 ## Installation on other systems
 Here are the instructions for a minimally working build on Ubuntu 22.04 LTS. WIP
+
+### Quickstart (with Docker)
+
+We maintain a docker image that packages all of ATTPCROOT's dependencies. It can be found [here](https://hub.docker.com/r/anthoak13/attpcroot-deps)
 
 ### Prerequisites
 Create a directory where all of the dependencies will be installed. We will use `~/fair_install`. Install cmake.

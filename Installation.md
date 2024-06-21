@@ -18,6 +18,7 @@ xhost +local:docker
 docker run -it \
   -e DISPLAY=$DISPLAY \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
+  --platform linux/amd64 --rm \
   --name attpcroot anthoak13/attpcroot-deps 
 ```
 - The `-e` flag sets your `DISPLAY` environment variable for X11 forwarding.

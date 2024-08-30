@@ -115,7 +115,7 @@ To interact with the code beyond building it, you'll need X11 forwarding.
 
 2. **Set the Display Variable**
 
-    Configure VSCode to always set the DISPLAY environment variable. Open your user `settings.json` by going to the command palette (`Ctrl+Shift+P`) and select `Preferences: Open User Settings (JSON)`. Add the following:
+    Configure VSCode to always set the DISPLAY environment variable. Open your user `settings.json` by going to the command palette (`Ctrl+Shift+P`) and select `Preferences: Open User Settings (JSON)`. Here you are editing your local config file. Add the following:
 
     ```json
     "terminal.integrated.env.windows": {

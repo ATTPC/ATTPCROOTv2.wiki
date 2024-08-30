@@ -103,6 +103,27 @@ There are a few steps. I am assuming you have cloned and setup your fork of the 
    "args": ["-c", "source ${workspaceFolder}/env_fishtank.sh; exec bash"]
    ```
 
+4. ## Optional settings
+
+I (Adam) add a few more settings to my Workspace settings:
+
+```json
+"terminal.integrated.scrollback": 100000,
+"git.allowForcePush": true,
+"git.rebaseWhenSync": false,
+
+"cmake.parallelJobs": 10,
+"editor.defaultFormatter": "xaver.clang-format",
+"editor.formatOnSave": true,
+```
+
+These settings:
+
+1. Increase the scrollback for the terminal (useful when ROOT craps out).
+1. Setup git to use some of the settings for our workflow.
+1. Limit the number of parallel jobs cmake will run (it will default to using all available cores)
+1. Setup VSCode to run clang-format whenever a file is saved
+
 ### X11 Forwarding and VSCode
 
 To interact with the code beyond building it, you'll need X11 forwarding. 

@@ -35,6 +35,8 @@ Tests should be named `UnitNameTest.cxx`. For example the `AtBaseEvent` (with as
 
 Any fakes should be named `FakeClassFaked.cxx`. By appending the prefix `Fake` we keep all fakes close together in the file explorer.
 
+Test fixtures that belong to a base class and are shared by the derived types should be kept in their own header files. Fixtures should follow the naming convention `ClassTestFixture`, for example `AtPSATestFixture` that lives in the file `AtPSATestFixture.h`
+
 ## Header files
 
 Never include a header file when a forward declaration is sufficient. Only include header files for base classes or classes that are used by value in the class definition in a class header. Instead, you should put the majority of your `#include` statements in the source file with the class implementation.

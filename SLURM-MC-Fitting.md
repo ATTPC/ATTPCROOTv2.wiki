@@ -26,3 +26,7 @@ sbatch --cpus-per-task=4 submissionScript.sh
 sbatch --cpus-per-task=8 submissionScript.sh
 sbatch --cpus-per-task=16 submissionScript.sh
 ```
+
+## Monitoring jobs
+
+You can monitor the status of the jobs you have submitted using the `squeue` command. If you want more details you can use the command `scontrol show job job_id` where `job_id` is the numerical job ID assigned by SLURM when the job is submited.

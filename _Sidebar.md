@@ -19,5 +19,8 @@
      - [[Track fitting]]
      - [[Viewing data]]
      - [[Linking against ATTPCROOT]]
+ - [[Advanced use of ATTPCROOT]]
+    - [[SLURM MC Fitting]]
+
  
    
